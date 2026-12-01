@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-13T08:07:07.736Z",
+  "generatedAt": "2026-12-01T08:15:22.718Z",
   "resources": {
     "hinh-anh-san-pham-don": {
       "images": [
@@ -201,9 +201,11 @@
     },
     "phieu-cong-bo": {
       "images": [
+        "../tai-lieu/phieu-cong-bo/img/DR.CGF%20ANCE%20%26%20OIL%20CONTROL%20CLEANSING%20GEL.jpg",
         "../tai-lieu/phieu-cong-bo/img/DR.CGF%20B5%20EXOSOME%20AMPOULE.png",
         "../tai-lieu/phieu-cong-bo/img/DR.CGF%20EXOCELL%20HEALING%20CREAM.png",
         "../tai-lieu/phieu-cong-bo/img/DR.CGF%20EXTRA%20WHITENING%20MASK%20PACK.png",
+        "../tai-lieu/phieu-cong-bo/img/DR.CGF%20MELA%20CALM%20CLEANSING%20GEL.jpg",
         "../tai-lieu/phieu-cong-bo/img/DR.CGF%20MELA%20EXOSOME%20NMN%20DAY%20CREAM.png",
         "../tai-lieu/phieu-cong-bo/img/DR.CGF%20MELA%20EXOSOME%20SPICULE%20AMPOULE.png",
         "../tai-lieu/phieu-cong-bo/img/DR.CGF%20MELA%20EXOSOME%20SPICULE%20NIGHT%20CREAM.png",
@@ -242,7 +244,7 @@
       "images": [],
       "files": [
         "../tai-lieu/chinh-sach-chiet-khau-va-thuong-npp/files/CHINH%20SACH%20DR.CGF.xlsx",
-        "../tai-lieu/chinh-sach-chiet-khau-va-thuong-npp/files/Phieu%20dang%20ky%20don%20hang%20-%20Quyen%20loi%20va%20uu%20dai.docx"
+        "../tai-lieu/chinh-sach-chiet-khau-va-thuong-npp/files/Thong%20bao%20chinh%20sach%20doi%20tra%20hang.docx"
       ]
     },
     "catalogue": {
