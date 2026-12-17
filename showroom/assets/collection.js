@@ -525,7 +525,6 @@ const products = [
     "line": "ANCE & OIL CONTROL CLEANSING GEL",
     "price": 398000,
     "size": "150 ml",
-    "receipt": "349931/26/CBMP-QLD",
     "group": 2,
     "slot": 0,
     "aspect": 0.662852,
@@ -555,7 +554,6 @@ const products = [
       ]
     },
     "catalogueEdition": 3,
-    "notificationDate": "07/10/2026",
     "manufacturer": "Wellmade Household and Health Care Co., Ltd."
   },
   {
