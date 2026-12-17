@@ -555,7 +555,6 @@ const products = [
       ]
     },
     "catalogueEdition": 3,
-    "notificationImage": "/showroom/assets/notifications/oil.png?v=20261119",
     "notificationDate": "07/10/2026",
     "manufacturer": "Wellmade Household and Health Care Co., Ltd."
   },
