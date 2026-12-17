@@ -313,7 +313,7 @@
   function slides(item){var a=(item.images||[]).concat(item.files||[]).filter(function(x){var u=typeof x==='string'?x:x.url;return /\.(png|jpe?g|webp|gif)$/i.test(u)});if(!a.length)return files(item);var idx=0;var id='slide-'+item.id;setTimeout(function(){var box=document.getElementById(id);if(!box)return;var img=box.querySelector('img'),count=box.querySelector('.drcgf-slide-counter');function show(){var x=a[idx],u=typeof x==='string'?x:x.url;img.src=u;count.textContent=(idx+1)+' / '+a.length;}box.querySelector('[data-prev]').onclick=function(){idx=(idx-1+a.length)%a.length;show()};box.querySelector('[data-next]').onclick=function(){idx=(idx+1)%a.length;show()};show();},0);return '<div id="'+id+'"><div class="drcgf-slide-stage"><img alt="Slide '+esc(item.title)+'"></div><div class="drcgf-slide-nav"><button type="button" data-prev>‹ Trước</button><span class="drcgf-slide-counter"></span><button type="button" data-next>Sau ›</button></div></div>';}
   function linkDirectory(){
     var links=[
-      ['Link Shopee','https://www.shopee.vn/dr.cgf'],
+      ['Link Shopee','https://shopee.vn/drcgf.vn'],
       ['Facebook Thuần Hoa Group','https://web.facebook.com/thuanhoagroup'],
       ['Link TikTok','https://www.tiktok.com/@dr.cgf_vn'],
       ['Kênh Youtube','https://www.youtube.com/@tapdoanthuanhoa'],
