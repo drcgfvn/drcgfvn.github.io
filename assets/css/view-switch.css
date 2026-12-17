@@ -25,5 +25,5 @@ body.site-window-open #drcgf-view-switch{z-index:7}
 
 /* Show only the destination view to keep the shared control compact. */
 .drcgf-view-switch a[aria-current="page"]{display:none}
-.drcgf-view-switch a:not([aria-current="page"]){background:linear-gradient(120deg,#177eae,#536bca);color:#fff;box-shadow:0 2px 9px #3276b34d}
-.drcgf-view-switch a:not([aria-current="page"]):hover{background:linear-gradient(120deg,#146f9e,#465cb6)}
+.drcgf-view-switch a:not([aria-current="page"]){background:transparent;color:#234a71;box-shadow:none}
+.drcgf-view-switch a:not([aria-current="page"]):hover{background:#ffffffb8;box-shadow:0 2px 10px #5187b92b}
