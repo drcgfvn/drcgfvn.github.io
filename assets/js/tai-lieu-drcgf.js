@@ -314,7 +314,7 @@
   function linkDirectory(){
     var links=[
       ['Link Shopee','https://shopee.vn/drcgf.vn'],
-      ['Facebook DR.CGF','https://www.facebook.com/drcgf.vn/'],
+      ['Facebook Thuần Hoa Group','https://web.facebook.com/thuanhoagroup'],
       ['Link TikTok','https://www.tiktok.com/@dr.cgf_vn'],
       ['Kênh Youtube','https://www.youtube.com/@tapdoanthuanhoa'],
       ['Website drcgf.vn','https://www.drcgf.vn'],
