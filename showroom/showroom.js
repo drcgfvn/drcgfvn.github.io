@@ -480,7 +480,7 @@ function showTab(name) {
     const notification = p.notificationImage ? '<a class="notification-preview" href="'+p.notificationImage+'" aria-label="Xem rõ trang đầu phiếu công bố '+p.name+'"><img src="'+p.notificationImage+'" alt="Trang đầu phiếu công bố '+p.name+'" loading="lazy"></a><p class="notification-hint">Chạm ảnh để xem rõ hơn</p>' : '';
     const notificationDetails = (p.notificationDate ? '<p>Ngày cấp số tiếp nhận: '+p.notificationDate+'</p>' : '')
       + (p.manufacturer ? '<p>Nhà sản xuất: '+p.manufacturer+'</p><p>Xuất xứ: Hàn Quốc.</p>' : '');
-    panel.innerHTML = '<h3>Phiếu công bố sản phẩm</h3>'+receipt+notificationDetails+notification+'<h3>Kiểm nghiệm</h3>'+reports;
+    panel.innerHTML = p.id === 'oil' ? '' : '<h3>Phiếu công bố sản phẩm</h3>'+receipt+notificationDetails+notification+'<h3>Kiểm nghiệm</h3>'+reports;
   } else {
     showCatalogue(p);
   }
