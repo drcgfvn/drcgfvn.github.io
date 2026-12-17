@@ -329,7 +329,7 @@ body #drcgf-image-lightbox :is(.drcgf-lightbox-close,.drcgf-lightbox-prev,.drcgf
 body #drcgf-image-lightbox :is(.drcgf-lightbox-close,.drcgf-lightbox-prev,.drcgf-lightbox-next):hover{background:#d7ebff!important;color:#1769ce!important}
 body #drcgf-image-lightbox :is(.drcgf-lightbox-caption,.drcgf-lightbox-counter){color:#315b83!important;background:#ffffffeb!important}
 body:is(.drcgf-contact-page,.drcgf-resources-page) #main .drcgf-contact-heading .section-title>b{display:none!important}
-body.drcgf-contact-page #main .drcgf-contact-card a[href="tel:0987503528"]{font-weight:700!important}
+body.drcgf-contact-page #main .drcgf-contact-card a[href="tel:0337972286"]{font-weight:700!important}
 
 /* Center the close glyph independently of theme line-height and font metrics. */
 body #drcgf-image-lightbox .drcgf-lightbox-close.drcgf-round-close{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;line-height:1!important;font-size:0!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;box-sizing:border-box!important;position:absolute!important}
