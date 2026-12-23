@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=20";
+  style.href = "/assets/css/web-chat.css?v=21";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -346,6 +346,7 @@
       const small = encodePhoto(bitmap, 240, .68);
       if (data.length > 860000 || small.length > 75000) throw new Error();
       setAttachment({ data, preview: small });
+      if (!panel.hidden) input.focus({ preventScroll: true });
       status.textContent = "";
     } catch {
       status.textContent = "Không đọc được ảnh này. Anh/chị thử chọn ảnh khác nhé.";
