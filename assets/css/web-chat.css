@@ -337,6 +337,18 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 }
 #drcgf-web-chat .wc-hide,
 #drcgf-web-chat .wc-attach { position: relative; }
+#drcgf-web-chat .wc-close-icon {
+  position: absolute;
+  inset: 0;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
 #drcgf-web-chat [data-wc-tip]::after {
   content: attr(data-wc-tip);
   visibility: hidden;

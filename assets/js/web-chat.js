@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=12";
+  style.href = "/assets/css/web-chat.css?v=13";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -14,7 +14,7 @@
   root.innerHTML = '<button id="drcgf-chat-launch" class="wc-launch" type="button" aria-expanded="false" aria-controls="wc-panel">Chat tư vấn</button>' +
     '<section id="wc-panel" class="wc-panel" aria-label="Chuyên gia tư vấn DR.CGF" hidden>' +
     '<header><div><img class="wc-brand" src="/favicon.png" width="38" height="38" alt="DR.CGF"><span><strong>Chuyên gia tư vấn</strong><small>Tư vấn sản phẩm, chăm sóc da và đặt hàng</small></span></div>' +
-    '<button class="wc-hide" type="button" aria-label="Thu nhỏ" data-wc-tip="Thu nhỏ">×</button></header>' +
+    '<button class="wc-hide" type="button" aria-label="Thu nhỏ" data-wc-tip="Thu nhỏ"><span class="wc-icon-label">Thu nhỏ</span><svg class="wc-close-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"/></svg></button></header>' +
     '<div class="wc-history" role="log" aria-live="polite"></div>' +
     '<p class="wc-status" role="status"></p>' +
     '<div class="wc-attachment" hidden></div>' +
