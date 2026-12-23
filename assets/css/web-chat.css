@@ -194,8 +194,8 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   background: transparent;
 }
 #drcgf-web-chat .wc-confirm {
-  width: min(100%, 280px);
-  padding: 17px;
+  width: min(100%, 312px);
+  padding: 21px;
   border: 1px solid var(--wc-border);
   border-radius: 16px;
   background: white;
