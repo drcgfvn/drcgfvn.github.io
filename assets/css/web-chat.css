@@ -31,7 +31,8 @@
 #drcgf-chat-launch {
   padding: 10px 17px;
   cursor: pointer;
-  font: 650 15px/1.4 system-ui, "Segoe UI", sans-serif;
+  font: 700 15px/1.4 system-ui, "Segoe UI", sans-serif;
+  font-weight: 700 !important;
   border-radius: 999px;
   box-shadow: 0 6px 22px #0866ff55;
 }

@@ -3,7 +3,11 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=8";
+  style.href = "/assets/css/web-chat.css?v=9";
+  const styleReady = new Promise((resolve, reject) => {
+    style.addEventListener("load", resolve, { once: true });
+    style.addEventListener("error", reject, { once: true });
+  });
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
@@ -309,7 +313,7 @@
     }
   });
   render([]);
-  void call("GET").then((data) => {
+  void Promise.all([call("GET"), styleReady]).then(([data]) => {
     render(data.history);
     root.hidden = false;
     positionLauncher();
