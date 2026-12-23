@@ -458,6 +458,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 
 #drcgf-web-chat .wc-history {
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
   scrollbar-color: #dbe5ef transparent;
 }
 #drcgf-web-chat .wc-history:hover {

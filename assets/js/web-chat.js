@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=22";
+  style.href = "/assets/css/web-chat.css?v=23";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -165,8 +165,7 @@
   }
 
   function showPendingReply(message, upload) {
-    const content = message.replace(/(?:\+?84|0)(?:[ .()-]*\d){9}\b/g, "[số điện thoại]");
-    const outgoing = createBubble({ role: "user", content, attachment: upload?.data });
+    const outgoing = createBubble({ role: "user", content: message, attachment: upload?.data });
     const typing = document.createElement("div");
     typing.className = "wc-bubble wc-typing";
     typing.setAttribute("role", "status");
