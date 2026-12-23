@@ -64,7 +64,7 @@
   justify-content: space-between;
   padding: 13px 15px;
   margin: 0;
-  background: linear-gradient(135deg, #f4f9ff, #e5edfc);
+  background: #fff;
   border-bottom: 1px solid var(--wc-border);
   color: var(--wc-ink);
 }
