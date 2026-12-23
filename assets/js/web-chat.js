@@ -3,13 +3,13 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=3";
+  style.href = "/assets/css/web-chat.css?v=4";
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
   root.innerHTML = '<button class="wc-launch" type="button" aria-expanded="false" aria-controls="wc-panel">Chat tư vấn</button>' +
-    '<section id="wc-panel" class="wc-panel" aria-label="Tư vấn DR.CGF" hidden>' +
-    '<header><div><span class="wc-brand" aria-hidden="true">DR</span><span><strong>Trợ lý DR.CGF</strong><small>Tư vấn sản phẩm</small></span></div>' +
+    '<section id="wc-panel" class="wc-panel" aria-label="Chuyên gia tư vấn DR.CGF" hidden>' +
+    '<header><div><img class="wc-brand" src="/favicon.png" width="38" height="38" alt="DR.CGF"><strong>Chuyên gia tư vấn</strong></div>' +
     '<button class="wc-hide" type="button" aria-label="Thu nhỏ" title="Thu nhỏ">−</button></header>' +
     '<div class="wc-history" role="log" aria-live="polite"></div>' +
     '<p class="wc-status" role="status"></p>' +
@@ -162,14 +162,22 @@
     if (event.key === "Escape") toggle(false);
   });
   reset.addEventListener("click", () => void run("DELETE"));
+  function resizeComposer() {
+    input.style.height = "auto";
+    input.style.height = input.scrollHeight + 2 + "px";
+  }
+
+  input.addEventListener("input", resizeComposer);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const question = input.value.trim();
     if (!question || busy) return;
     input.value = "";
+    resizeComposer();
     if (!(await run("POST", question))) {
       const draft = input.value;
       input.value = draft ? question + "\n" + draft : question;
+      resizeComposer();
     }
   });
   input.addEventListener("keydown", (event) => {
