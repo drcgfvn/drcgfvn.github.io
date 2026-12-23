@@ -461,10 +461,32 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 }
 
 #drcgf-web-chat .wc-history {
+  overflow-x: hidden;
+  overflow-y: scroll;
+  overflow-anchor: none;
+  scroll-behavior: auto;
   scrollbar-width: thin;
   scrollbar-gutter: stable;
   scrollbar-color: #dbe5ef transparent;
 }
-#drcgf-web-chat .wc-history:hover {
-  scrollbar-color: #9cb2c9 transparent;
+@supports selector(::-webkit-scrollbar) {
+  #drcgf-web-chat .wc-history {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  #drcgf-web-chat .wc-history::-webkit-scrollbar {
+    width: 8px;
+  }
+  #drcgf-web-chat .wc-history::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  #drcgf-web-chat .wc-history::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: #dbe5ef;
+    background-clip: padding-box;
+  }
+  #drcgf-web-chat .wc-history::-webkit-scrollbar-thumb:hover {
+    background-color: #a9bdd1;
+  }
 }
