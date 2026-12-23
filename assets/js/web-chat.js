@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=18";
+  style.href = "/assets/css/web-chat.css?v=20";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -46,7 +46,7 @@
   });
   viewer.addEventListener("close", () => viewerImage.removeAttribute("src"));
 
-  function createPhoto(src, label) {
+  function createPhoto(src, label, fullSize = src) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "wc-photo";
@@ -58,7 +58,7 @@
     button.append(image);
     button.addEventListener("click", () => {
       viewerImage.alt = label;
-      viewerImage.src = src;
+      viewerImage.src = fullSize;
       viewer.showModal();
       viewerClose.focus();
     });
@@ -81,6 +81,40 @@
   const cancel = root.querySelector(".wc-cancel");
   const confirmDelete = root.querySelector(".wc-confirm-delete");
   let busy = false;
+  let opened = false;
+  let audio;
+
+  function enableSound() {
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return Promise.resolve();
+      audio ??= new Audio();
+      return audio.resume().catch(() => {});
+    } catch {
+      return Promise.resolve();
+    }
+  }
+
+  function incomingSound() {
+    if (audio?.state !== "running") return;
+    const start = audio.currentTime;
+    for (const [frequency, delay] of [[660, 0], [880, 0.07]]) {
+      const note = audio.createOscillator();
+      const volume = audio.createGain();
+      const time = start + delay;
+      note.frequency.value = frequency;
+      volume.gain.setValueAtTime(0.001, time);
+      volume.gain.exponentialRampToValueAtTime(0.06, time + 0.015);
+      volume.gain.exponentialRampToValueAtTime(0.001, time + 0.14);
+      note.connect(volume).connect(audio.destination);
+      note.start(time);
+      note.stop(time + 0.15);
+      note.onended = () => {
+        note.disconnect();
+        volume.disconnect();
+      };
+    }
+  }
   let expiryTimer;
   let displayed = [];
   let selectedImage = null;
@@ -105,7 +139,8 @@
     text.textContent = entry.attachment ? entry.content.replace(/(?:\n)?\[Khách gửi ảnh\]$/, "") : entry.content;
     if (text.textContent) bubble.append(text);
     if (entry.attachment?.startsWith("data:image/jpeg;base64,")) {
-      bubble.append(createPhoto(entry.attachment, "Ảnh khách đã gửi"));
+      const fullSize = entry.photoId ? "/api/tu-van?photo=" + encodeURIComponent(entry.photoId) : entry.attachment;
+      bubble.append(createPhoto(entry.attachment, "Ảnh khách đã gửi", fullSize));
     }
     for (const item of entry.images || []) {
       const url = new URL(item, location.origin);
@@ -172,8 +207,10 @@
     const pending = method === "POST" ? showPendingReply(message, upload) : null;
     try {
       const data = await call(method, message, upload);
-      if (pending) showAnswer(data.history, pending);
-      else render(data.history);
+      if (pending) {
+        showAnswer(data.history, pending);
+        if (data.history.at(-1)?.role === "assistant") incomingSound();
+      } else render(data.history);
       clearTimeout(expiryTimer);
       if (data.expiresAt) {
         expiryTimer = setTimeout(() => {
@@ -212,7 +249,15 @@
     launch.hidden = open;
     launch.setAttribute("aria-expanded", String(open));
     if (open) {
+      const ready = enableSound();
       hide.focus({ preventScroll: true });
+      if (!opened && !displayed.length) {
+        opened = true;
+        history.firstElementChild?.classList.add("wc-greeting-enter");
+        void ready.then(() => { if (!panel.hidden) incomingSound(); });
+        return;
+      }
+      opened = true;
       void run("GET");
     } else {
       setDeleteConfirmation(false);
