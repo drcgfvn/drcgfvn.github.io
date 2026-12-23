@@ -517,7 +517,7 @@
 (function () {
   if (document.querySelector('script[src*="/assets/js/web-chat.js"]')) return;
   var script = document.createElement("script");
-  script.src = "/assets/js/web-chat.js?v=14";
+  script.src = "/assets/js/web-chat.js?v=15";
   script.defer = true;
   document.head.appendChild(script);
 })();
