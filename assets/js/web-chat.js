@@ -3,20 +3,19 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=1";
+  style.href = "/assets/css/web-chat.css?v=2";
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
   root.innerHTML = '<button class="wc-launch" type="button" aria-expanded="false" aria-controls="wc-panel">Chat tư vấn</button>' +
     '<section id="wc-panel" class="wc-panel" aria-label="Tư vấn DR.CGF" hidden>' +
-    '<header><div><strong>Trợ lý DR.CGF</strong><small>Tư vấn sản phẩm</small></div>' +
+    '<header><div><span class="wc-brand" aria-hidden="true">DR</span><span><strong>Trợ lý DR.CGF</strong><small>Tư vấn sản phẩm</small></span></div>' +
     '<button class="wc-hide" type="button" aria-label="Thu nhỏ" title="Thu nhỏ">−</button></header>' +
     '<div class="wc-history" role="log" aria-live="polite"></div>' +
     '<p class="wc-status" role="status"></p>' +
     '<form><label for="wc-message">Câu hỏi của bạn</label><textarea id="wc-message" rows="1" maxlength="2000" placeholder="Nhập câu hỏi…" required></textarea>' +
     '<button class="wc-send" type="submit">Gửi</button></form>' +
-    '<footer><button class="wc-reset" type="button">Xóa cuộc trò chuyện</button>' +
-    '<a href="https://m.me/drcgf.vn" target="_blank" rel="noopener">Messenger</a></footer></section>';
+    '<footer><button class="wc-reset" type="button">Xóa cuộc trò chuyện</button></footer></section>';
   root.hidden = true;
   document.body.append(root);
 
@@ -39,7 +38,7 @@
     });
     const data = await response.json().catch(() => null);
     if (!response.ok || !Array.isArray(data?.history)) {
-      throw new Error(data?.error || "Chat web đang gián đoạn. Bạn có thể nhắn qua Messenger.");
+      throw new Error(data?.error || "Chat tư vấn đang tạm gián đoạn. Bạn thử lại sau nhé.");
     }
     return data;
   }
