@@ -148,7 +148,7 @@
   padding: 2px 4px;
   background: none;
   color: var(--wc-muted);
-  font: 500 14px/1.5 system-ui, "Segoe UI", sans-serif;
+  font: 400 13px/1.5 system-ui, "Segoe UI", sans-serif;
   letter-spacing: normal;
   text-transform: none;
 }
@@ -189,8 +189,8 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   inset: 0;
   z-index: 2;
   display: grid;
-  place-items: center;
-  padding: 14px;
+  place-items: end center;
+  padding: 14px 14px 24px;
   background: transparent;
 }
 #drcgf-web-chat .wc-confirm {
@@ -211,7 +211,9 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   background: #edf4ff;
   color: var(--wc-ink);
   font-size: 14px;
+  font-weight: 700;
 }
+#drcgf-web-chat .wc-confirm .wc-cancel:hover { background: #dbe9fc; }
 #drcgf-web-chat .wc-confirm .wc-confirm-delete { background: #c62828; color: white; }
 #drcgf-web-chat .wc-confirm .wc-confirm-delete:hover { background: #a91f1f; }
 
