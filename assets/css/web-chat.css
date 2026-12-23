@@ -267,11 +267,18 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   text-transform: none;
 }
 #drcgf-web-chat .wc-hide {
-  border: 1px solid #9bb7d8;
-  background: #edf5ff;
+  border: 1px solid #d7e4f3;
+  background: #f7faff;
   color: #355b86;
   font-size: 25px;
   font-weight: 400;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+@media (hover: hover) {
+  #drcgf-web-chat .wc-hide:hover {
+    border-color: #b6cce8;
+    background: #e3efff;
+  }
 }
 #drcgf-web-chat textarea {
   display: block;
