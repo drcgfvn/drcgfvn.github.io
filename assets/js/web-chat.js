@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=15";
+  style.href = "/assets/css/web-chat.css?v=16";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -24,7 +24,7 @@
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-4 5 5"/></svg></button>' +
     '<textarea id="wc-message" rows="1" maxlength="2000" placeholder="Nhập câu hỏi…"></textarea>' +
     '<button class="wc-send" type="submit">Gửi</button></form>' +
-    '<footer hidden><button class="wc-reset" type="button">Xóa cuộc trò chuyện</button></footer>' +
+    '<footer><button hidden class="wc-reset" type="button">Xóa cuộc trò chuyện</button></footer>' +
     '<div class="wc-shade" hidden><div class="wc-confirm" role="dialog" aria-labelledby="wc-confirm-title">' +
     '<strong id="wc-confirm-title">Xóa cuộc trò chuyện này?</strong>' +
     '<p>Lịch sử chat sẽ được xóa.</p><div>' +
@@ -74,7 +74,6 @@
   const input = root.querySelector("textarea");
   const send = root.querySelector(".wc-send");
   const reset = root.querySelector(".wc-reset");
-  const footer = reset.parentElement;
   const confirmBox = root.querySelector(".wc-shade");
   const fileInput = root.querySelector(".wc-file");
   const attach = root.querySelector(".wc-attach");
@@ -122,7 +121,7 @@
 
   function render(messages) {
     displayed = messages;
-    footer.hidden = messages.length === 0;
+    reset.hidden = messages.length === 0;
     const entries = messages.length ? messages : [{
       role: "assistant", content: "Dạ em chào anh/chị! Anh/chị muốn tìm hiểu sản phẩm, được tư vấn theo tình trạng da hay cần hỗ trợ đặt hàng ạ?"
     }];
@@ -162,7 +161,7 @@
     pending.outgoing.replaceWith(createBubble(messages.at(-2)));
     pending.typing.replaceWith(createBubble(messages.at(-1)));
     displayed = messages;
-    footer.hidden = messages.length === 0;
+    reset.hidden = messages.length === 0;
     scrollToLatest();
   }
 

@@ -139,6 +139,7 @@
   display: flex;
   justify-content: center;
   padding: 1px 13px 10px;
+  min-height: 36px;
   margin: 0;
   background: #fff;
 }
