@@ -48,6 +48,7 @@
   width: min(380px, calc(100vw - 36px));
   height: min(555px, calc(100dvh - 100px));
   overflow: hidden;
+  overflow: clip;
   position: relative;
   background: #fff;
   border: 1px solid var(--wc-border);

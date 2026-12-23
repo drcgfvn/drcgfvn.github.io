@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=29";
+  style.href = "/assets/css/web-chat.css?v=30";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -211,7 +211,10 @@
     status.textContent = "";
     const pending = method === "POST" ? showPendingReply(message, upload) : null;
     try {
-      const data = await call(method, message, upload);
+      const minimumTypingTime = pending
+        ? new Promise((resolve) => setTimeout(resolve, 1800))
+        : null;
+      const [data] = await Promise.all([call(method, message, upload), minimumTypingTime]);
       if (pending) {
         showAnswer(data.history, pending);
         if (data.history.at(-1)?.role === "assistant") incomingSound();
@@ -375,6 +378,11 @@
     }
   });
 
+  input.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button === 0 && document.activeElement !== input) {
+      input.focus({ preventScroll: true });
+    }
+  });
   input.addEventListener("input", resizeComposer);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
