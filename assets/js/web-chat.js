@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=2";
+  style.href = "/assets/css/web-chat.css?v=3";
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
@@ -30,6 +30,7 @@
   const reset = root.querySelector(".wc-reset");
   let busy = false;
   let expiryTimer;
+  let displayed = [];
 
   async function call(method, message) {
     const response = await fetch("/api/tu-van", {
@@ -43,51 +44,98 @@
     return data;
   }
 
+  function createBubble(entry) {
+    const bubble = document.createElement("div");
+    bubble.className = entry.role === "user" ? "wc-bubble wc-user" : "wc-bubble";
+    const text = document.createElement("div");
+    text.textContent = entry.content;
+    bubble.append(text);
+    for (const item of entry.images || []) {
+      const url = new URL(item, location.origin);
+      if (url.origin !== "https://drcgf.vn" || !url.pathname.startsWith("/img-fb/")) continue;
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener";
+      const image = document.createElement("img");
+      image.src = url.href;
+      image.alt = "Ảnh sản phẩm DR.CGF";
+      image.loading = "lazy";
+      link.append(image);
+      bubble.append(link);
+    }
+    return bubble;
+  }
+
+  function scrollToLatest() {
+    history.scrollTop = history.scrollHeight;
+  }
+
   function render(messages) {
-    history.replaceChildren();
+    displayed = messages;
     const entries = messages.length ? messages : [{
       role: "assistant", content: "Dạ em chào anh/chị! Anh/chị muốn tìm hiểu sản phẩm, được tư vấn theo tình trạng da hay cần hỗ trợ đặt hàng ạ?"
     }];
-    for (const entry of entries) {
-      const bubble = document.createElement("div");
-      bubble.className = entry.role === "user" ? "wc-bubble wc-user" : "wc-bubble";
-      const text = document.createElement("div");
-      text.textContent = entry.content;
-      bubble.append(text);
-      for (const item of entry.images || []) {
-        const url = new URL(item, location.origin);
-        if (url.origin !== "https://drcgf.vn" || !url.pathname.startsWith("/img-fb/")) continue;
-        const link = document.createElement("a");
-        link.href = url.href;
-        link.target = "_blank";
-        link.rel = "noopener";
-        const image = document.createElement("img");
-        image.src = url.href;
-        image.alt = "Ảnh sản phẩm DR.CGF";
-        image.loading = "lazy";
-        link.append(image);
-        bubble.append(link);
-      }
-      history.append(bubble);
+    history.replaceChildren(...entries.map(createBubble));
+    scrollToLatest();
+  }
+
+  function showPendingReply(message) {
+    const content = message.replace(/(?:\+?84|0)(?:[ .()-]*\d){9}\b/g, "[số điện thoại]");
+    const outgoing = createBubble({ role: "user", content });
+    const typing = document.createElement("div");
+    typing.className = "wc-bubble wc-typing";
+    typing.setAttribute("role", "status");
+    typing.setAttribute("aria-label", "Trợ lý đang trả lời");
+    for (let index = 0; index < 3; index++) {
+      const dot = document.createElement("span");
+      dot.setAttribute("aria-hidden", "true");
+      typing.append(dot);
     }
-    history.scrollTop = history.scrollHeight;
+    history.append(outgoing, typing);
+    scrollToLatest();
+    return { outgoing, typing };
+  }
+
+  function showAnswer(messages, pending) {
+    const previous = messages.slice(0, -2);
+    const trimmed = displayed.length - previous.length;
+    const sameHistory = trimmed >= 0 && previous.every((entry, index) =>
+      JSON.stringify(entry) === JSON.stringify(displayed[trimmed + index])
+    );
+    if (!sameHistory || messages.at(-2)?.role !== "user" || messages.at(-1)?.role !== "assistant") {
+      render(messages);
+      return;
+    }
+    const removeCount = displayed.length ? trimmed : 1;
+    for (let index = 0; index < removeCount; index++) history.firstElementChild.remove();
+    pending.outgoing.replaceWith(createBubble(messages.at(-2)));
+    pending.typing.replaceWith(createBubble(messages.at(-1)));
+    displayed = messages;
+    scrollToLatest();
   }
 
   async function run(method, message) {
     if (busy) return false;
     busy = true;
     send.disabled = reset.disabled = true;
-    status.textContent = method === "POST" ? "Trợ lý đang trả lời…" : "";
+    status.textContent = "";
+    const pending = method === "POST" ? showPendingReply(message) : null;
     try {
       const data = await call(method, message);
-      render(data.history);
+      if (pending) showAnswer(data.history, pending);
+      else render(data.history);
       clearTimeout(expiryTimer);
       if (data.expiresAt) {
-        expiryTimer = setTimeout(() => render([]), Math.max(0, data.expiresAt - Date.now()));
+        expiryTimer = setTimeout(() => {
+          if (!busy) render([]);
+        }, Math.max(0, data.expiresAt - Date.now()));
       }
       status.textContent = method === "DELETE" ? "Đã xóa cuộc trò chuyện." : "";
       return true;
     } catch (error) {
+      pending?.outgoing.remove();
+      pending?.typing.remove();
       status.textContent = error.message || "Kết nối bị gián đoạn. Bạn thử lại nhé.";
       return false;
     } finally {
@@ -117,7 +165,12 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const question = input.value.trim();
-    if (question && await run("POST", question) && input.value.trim() === question) input.value = "";
+    if (!question || busy) return;
+    input.value = "";
+    if (!(await run("POST", question))) {
+      const draft = input.value;
+      input.value = draft ? question + "\n" + draft : question;
+    }
   });
   input.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
@@ -126,8 +179,8 @@
     }
   });
   render([]);
-  void call("GET").then((messages) => {
-    render(messages);
+  void call("GET").then((data) => {
+    render(data.history);
     root.hidden = false;
   }).catch(() => {});
 })();
