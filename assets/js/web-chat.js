@@ -3,11 +3,11 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=4";
+  style.href = "/assets/css/web-chat.css?v=5";
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
-  root.innerHTML = '<button class="wc-launch" type="button" aria-expanded="false" aria-controls="wc-panel">Chat tư vấn</button>' +
+  root.innerHTML = '<button id="drcgf-chat-launch" class="wc-launch" type="button" aria-expanded="false" aria-controls="wc-panel">Chat tư vấn</button>' +
     '<section id="wc-panel" class="wc-panel" aria-label="Chuyên gia tư vấn DR.CGF" hidden>' +
     '<header><div><img class="wc-brand" src="/favicon.png" width="38" height="38" alt="DR.CGF"><strong>Chuyên gia tư vấn</strong></div>' +
     '<button class="wc-hide" type="button" aria-label="Thu nhỏ" title="Thu nhỏ">−</button></header>' +
@@ -144,6 +144,18 @@
     }
   }
 
+  const mobileLayout = matchMedia("(max-width: 900px)");
+  const categoryRow = document.querySelector("#mobile-categories");
+  const showroom = document.querySelector("#experience");
+
+  function positionLauncher() {
+    if (!categoryRow) return;
+    const inline = mobileLayout.matches && !showroom?.classList.contains("inspect");
+    categoryRow.classList.toggle("wc-category-row", inline);
+    const target = inline ? categoryRow : root;
+    if (launch.parentElement !== target) inline ? target.append(launch) : target.prepend(launch);
+  }
+
   function toggle(open) {
     panel.hidden = !open;
     launch.hidden = open;
@@ -190,5 +202,10 @@
   void call("GET").then((data) => {
     render(data.history);
     root.hidden = false;
+    positionLauncher();
+    mobileLayout.addEventListener("change", positionLauncher);
+    if (showroom && categoryRow) {
+      new MutationObserver(positionLauncher).observe(showroom, { attributes: true, attributeFilter: ["class"] });
+    }
   }).catch(() => {});
 })();
