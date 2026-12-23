@@ -180,8 +180,8 @@
 #drcgf-web-chat:has(.wc-panel:not([hidden])) {
   bottom: max(76px, calc(env(safe-area-inset-bottom) + 65px));
 }
-body:has(#top-link.back-to-top.drcgf-top-visible) #drcgf-web-chat:not(:has(.wc-panel:not([hidden]))) {
-  right: max(64px, calc(env(safe-area-inset-right) + 52px));
+body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
+  bottom: max(78px, calc(env(safe-area-inset-bottom) + 66px)) !important;
 }
 #drcgf-web-chat .wc-shade {
   position: absolute;
