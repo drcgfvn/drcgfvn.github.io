@@ -218,9 +218,9 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   }
   #experience:not(.inspect) #mobile-categories.wc-category-row {
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr) 88px;
+    grid-template-columns: 96px minmax(0, 1fr) 96px;
     align-items: center;
-    gap: 4px;
+    gap: 6px;
     left: 12px;
     right: 12px;
     width: auto;
