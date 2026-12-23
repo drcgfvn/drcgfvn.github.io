@@ -104,7 +104,7 @@
       const time = start + delay;
       note.frequency.value = frequency;
       volume.gain.setValueAtTime(0.001, time);
-      volume.gain.exponentialRampToValueAtTime(0.06, time + 0.015);
+      volume.gain.exponentialRampToValueAtTime(0.12, time + 0.015);
       volume.gain.exponentialRampToValueAtTime(0.001, time + 0.14);
       note.connect(volume).connect(audio.destination);
       note.start(time);
