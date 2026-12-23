@@ -55,7 +55,9 @@
   box-shadow: 0 16px 54px #17396936;
 }
 #drcgf-web-chat header {
-  position: static;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 3px 8px rgb(23 57 105 / 9%);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -190,7 +192,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   z-index: 2;
   display: grid;
   place-items: end center;
-  padding: 14px 14px 24px;
+  padding: 14px 14px var(--wc-confirm-bottom, 86px);
   background: transparent;
 }
 #drcgf-web-chat .wc-confirm {
