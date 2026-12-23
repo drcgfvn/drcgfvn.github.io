@@ -26,7 +26,6 @@
   background: linear-gradient(120deg, #177eae, #536bca);
   font-weight: 650;
 }
-#drcgf-chat-launch:hover,
 #drcgf-web-chat .wc-send:hover { background: var(--wc-blue-hover); }
 #drcgf-chat-launch {
   padding: 10px 17px;
@@ -34,8 +33,15 @@
   font: 700 15px/1.4 system-ui, "Segoe UI", sans-serif;
   font-weight: 700 !important;
   border-radius: 999px;
+  box-sizing: border-box;
   box-shadow: 0 6px 22px #0866ff55;
+  background: #0866ff;
+  animation: none;
+  transform: none;
+  transition: background-color .12s ease;
 }
+#drcgf-chat-launch:hover { background-color: #065ce8; transform: none; }
+#drcgf-chat-launch:active { transform: none; }
 #drcgf-web-chat .wc-panel {
   display: flex;
   flex-direction: column;
@@ -245,7 +251,6 @@ body:has(#top-link.back-to-top.drcgf-top-visible) #drcgf-web-chat:not(:has(.wc-p
     font-size: 12px;
     white-space: nowrap;
     pointer-events: auto;
-    background: linear-gradient(120deg, #177eae, #536bca);
     color: white;
   }
 }
@@ -320,4 +325,34 @@ body:has(#top-link.back-to-top.drcgf-top-visible) #drcgf-web-chat:not(:has(.wc-p
   color: var(--wc-muted);
   font-size: 13px;
   font-weight: 400;
+}
+
+#drcgf-web-chat .wc-icon-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#drcgf-web-chat .wc-hide,
+#drcgf-web-chat .wc-attach { position: relative; }
+#drcgf-web-chat [data-wc-tip]::after {
+  content: attr(data-wc-tip);
+  visibility: hidden;
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #173252;
+  color: #fff;
+  font: 500 12px/1.35 system-ui, "Segoe UI", sans-serif;
+  white-space: nowrap;
+}
+#drcgf-web-chat .wc-hide::after { right: 0; top: calc(100% + 7px); }
+#drcgf-web-chat .wc-attach::after { left: 0; bottom: calc(100% + 7px); }
+#drcgf-web-chat [data-wc-tip]:focus-visible::after { visibility: visible; }
+@media (hover: hover) {
+  #drcgf-web-chat [data-wc-tip]:hover::after { visibility: visible; }
 }
