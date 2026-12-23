@@ -213,8 +213,11 @@ body:has(#top-link.back-to-top.drcgf-top-visible) #drcgf-web-chat:not(:has(.wc-p
     max-width: none;
     pointer-events: none;
   }
-  #mobile-categories.wc-category-row #mobile-category {
+  #mobile-categories.wc-category-row > .category-select {
     grid-column: 2;
+    min-width: 0;
+  }
+  #mobile-categories.wc-category-row #mobile-category {
     min-width: 0;
     width: 100%;
     pointer-events: auto;

@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=6";
+  style.href = "/assets/css/web-chat.css?v=7";
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
