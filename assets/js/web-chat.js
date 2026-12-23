@@ -253,7 +253,12 @@
       if (!opened && !displayed.length) {
         opened = true;
         history.firstElementChild?.classList.add("wc-greeting-enter");
-        void ready.then(() => { if (!panel.hidden) incomingSound(); });
+        void ready.then(() => {
+          const greeting = history.firstElementChild;
+          setTimeout(() => {
+            if (!panel.hidden && greeting?.isConnected && !displayed.length && !busy) incomingSound();
+          }, 350);
+        });
         return;
       }
       opened = true;
