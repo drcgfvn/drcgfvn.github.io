@@ -1,6 +1,6 @@
 #drcgf-web-chat {
-  --wc-blue: #0866ff;
-  --wc-blue-hover: #0658da;
+  --wc-blue: #285b9b;
+  --wc-blue-hover: #234d88;
   --wc-ink: #172237;
   --wc-muted: #51647e;
   --wc-border: #dce8f7;
@@ -23,7 +23,7 @@
 #drcgf-web-chat .wc-send {
   border: 0;
   color: white;
-  background: var(--wc-blue);
+  background: linear-gradient(120deg, #177eae, #536bca);
   font-weight: 650;
 }
 #drcgf-chat-launch:hover,
@@ -54,7 +54,7 @@
   justify-content: space-between;
   padding: 13px 15px;
   margin: 0;
-  background: #fff;
+  background: linear-gradient(135deg, #f4f9ff, #e5edfc);
   border-bottom: 1px solid var(--wc-border);
   color: var(--wc-ink);
 }
@@ -104,7 +104,7 @@
 #drcgf-web-chat .wc-user {
   align-self: flex-end;
   border-radius: 17px 17px 6px 17px;
-  background: var(--wc-blue);
+  background: #285b9b;
   color: white;
 }
 #drcgf-web-chat .wc-history img { display: block; max-width: 100%; max-height: 220px; margin-top: 7px; border-radius: 8px; }
@@ -121,7 +121,7 @@
   overflow-y: auto;
   scrollbar-width: none;
   border: 1px solid var(--wc-border);
-  border-radius: 22px;
+  border-radius: 12px;
   background: #f2f6fc;
   color: var(--wc-ink);
 }
@@ -176,11 +176,18 @@
 body:has(#top-link.back-to-top.drcgf-top-visible) #drcgf-web-chat:not(:has(.wc-panel:not([hidden]))) {
   right: max(64px, calc(env(safe-area-inset-right) + 52px));
 }
-#drcgf-web-chat .wc-confirm {
+#drcgf-web-chat .wc-shade {
   position: absolute;
-  inset: auto 12px 12px;
+  inset: 0;
   z-index: 2;
-  padding: 15px;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgb(0 0 0 / 50%);
+}
+#drcgf-web-chat .wc-confirm {
+  width: min(100%, 280px);
+  padding: 17px;
   border: 1px solid var(--wc-border);
   border-radius: 16px;
   background: white;
@@ -204,9 +211,9 @@ body:has(#top-link.back-to-top.drcgf-top-visible) #drcgf-web-chat:not(:has(.wc-p
   }
   #experience:not(.inspect) #mobile-categories.wc-category-row {
     display: grid;
-    grid-template-columns: minmax(92px, 1fr) minmax(0, 1.35fr) minmax(92px, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr) 88px;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     left: 12px;
     right: 12px;
     width: auto;
@@ -237,7 +244,79 @@ body:has(#top-link.back-to-top.drcgf-top-visible) #drcgf-web-chat:not(:has(.wc-p
     font-size: 12px;
     white-space: nowrap;
     pointer-events: auto;
-    background: var(--wc-blue, #0866ff);
+    background: linear-gradient(120deg, #177eae, #536bca);
     color: white;
   }
+}
+
+/* Keep the chat's controls independent of the 2D storefront's button and form theme. */
+#drcgf-web-chat button, #drcgf-chat-launch {
+  appearance: none;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+#drcgf-web-chat .wc-hide {
+  border: 1px solid #9bb7d8;
+  background: #edf5ff;
+  color: #355b86;
+  font-size: 25px;
+  font-weight: 400;
+}
+#drcgf-web-chat textarea {
+  display: block;
+  width: auto;
+  flex: 1 1 0;
+  margin: 0;
+  box-shadow: none;
+}
+#drcgf-web-chat textarea:focus {
+  border-color: #82add5;
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgb(114 163 210 / 20%);
+  background: #f7fbff;
+}
+#drcgf-web-chat .wc-attach {
+  flex: 0 0 40px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d5e5f6;
+  border-radius: 14px;
+  color: #285b9b;
+  background: #edf5ff;
+}
+#drcgf-web-chat .wc-attachment {
+  display: flex;
+  position: relative;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0 12px;
+}
+#drcgf-web-chat .wc-attachment img {
+  display: block;
+  width: 60px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+#drcgf-web-chat .wc-attachment button {
+  border: 0;
+  border-radius: 50%;
+  background: #edf5ff;
+  color: #355b86;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  font-size: 18px;
+}
+
+#drcgf-web-chat header small {
+  display: block;
+  color: var(--wc-muted);
+  font-size: 13px;
+  font-weight: 400;
 }

@@ -3,24 +3,29 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=7";
+  style.href = "/assets/css/web-chat.css?v=8";
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
   root.innerHTML = '<button id="drcgf-chat-launch" class="wc-launch" type="button" aria-expanded="false" aria-controls="wc-panel">Chat tư vấn</button>' +
     '<section id="wc-panel" class="wc-panel" aria-label="Chuyên gia tư vấn DR.CGF" hidden>' +
-    '<header><div><img class="wc-brand" src="/favicon.png" width="38" height="38" alt="DR.CGF"><strong>Chuyên gia tư vấn</strong></div>' +
-    '<button class="wc-hide" type="button" aria-label="Thu nhỏ" title="Thu nhỏ">−</button></header>' +
+    '<header><div><img class="wc-brand" src="/favicon.png" width="38" height="38" alt="DR.CGF"><span><strong>Chuyên gia tư vấn</strong><small>Tư vấn sản phẩm, chăm sóc da và đặt hàng</small></span></div>' +
+    '<button class="wc-hide" type="button" aria-label="Thu nhỏ" title="Thu nhỏ">×</button></header>' +
     '<div class="wc-history" role="log" aria-live="polite"></div>' +
     '<p class="wc-status" role="status"></p>' +
-    '<form><label for="wc-message">Câu hỏi của bạn</label><textarea id="wc-message" rows="1" maxlength="2000" placeholder="Nhập câu hỏi…" required></textarea>' +
+    '<div class="wc-attachment" hidden></div>' +
+    '<form><label for="wc-message">Câu hỏi của bạn</label>' +
+    '<input class="wc-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>' +
+    '<button class="wc-attach" type="button" aria-label="Đính kèm ảnh" title="Đính kèm ảnh">' +
+    '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-4 5 5"/></svg></button>' +
+    '<textarea id="wc-message" rows="1" maxlength="2000" placeholder="Nhập câu hỏi…"></textarea>' +
     '<button class="wc-send" type="submit">Gửi</button></form>' +
     '<footer><button class="wc-reset" type="button">Xóa cuộc trò chuyện</button></footer>' +
-    '<div class="wc-confirm" role="group" aria-labelledby="wc-confirm-title" hidden>' +
+    '<div class="wc-shade" hidden><div class="wc-confirm" role="dialog" aria-labelledby="wc-confirm-title">' +
     '<strong id="wc-confirm-title">Xóa cuộc trò chuyện này?</strong>' +
     '<p>Lịch sử chat sẽ được xóa.</p><div>' +
     '<button class="wc-cancel" type="button">Hủy</button>' +
-    '<button class="wc-confirm-delete" type="button">Xác nhận xóa</button></div></div></section>';
+    '<button class="wc-confirm-delete" type="button">Xác nhận xóa</button></div></div></div></section>';
   root.hidden = true;
   document.body.append(root);
 
@@ -33,17 +38,22 @@
   const input = root.querySelector("textarea");
   const send = root.querySelector(".wc-send");
   const reset = root.querySelector(".wc-reset");
-  const confirmBox = root.querySelector(".wc-confirm");
+  const confirmBox = root.querySelector(".wc-shade");
+  const fileInput = root.querySelector(".wc-file");
+  const attach = root.querySelector(".wc-attach");
+  const preview = root.querySelector(".wc-attachment");
   const cancel = root.querySelector(".wc-cancel");
   const confirmDelete = root.querySelector(".wc-confirm-delete");
   let busy = false;
   let expiryTimer;
   let displayed = [];
+  let selectedImage = null;
+  let preparingImage = false;
 
-  async function call(method, message) {
+  async function call(method, message, upload) {
     const response = await fetch("/api/tu-van", {
       method, credentials: "same-origin", cache: "no-store",
-      ...(method === "POST" ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message }) } : {})
+      ...(method === "POST" ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, image: upload }) } : {})
     });
     const data = await response.json().catch(() => null);
     if (!response.ok || !Array.isArray(data?.history)) {
@@ -56,8 +66,14 @@
     const bubble = document.createElement("div");
     bubble.className = entry.role === "user" ? "wc-bubble wc-user" : "wc-bubble";
     const text = document.createElement("div");
-    text.textContent = entry.content;
-    bubble.append(text);
+    text.textContent = entry.attachment ? entry.content.replace(/(?:\n)?\[Khách gửi ảnh\]$/, "") : entry.content;
+    if (text.textContent) bubble.append(text);
+    if (entry.attachment?.startsWith("data:image/jpeg;base64,")) {
+      const image = document.createElement("img");
+      image.src = entry.attachment;
+      image.alt = "Ảnh khách đã gửi";
+      bubble.append(image);
+    }
     for (const item of entry.images || []) {
       const url = new URL(item, location.origin);
       if (url.origin !== "https://drcgf.vn" || !url.pathname.startsWith("/img-fb/")) continue;
@@ -88,9 +104,9 @@
     scrollToLatest();
   }
 
-  function showPendingReply(message) {
+  function showPendingReply(message, upload) {
     const content = message.replace(/(?:\+?84|0)(?:[ .()-]*\d){9}\b/g, "[số điện thoại]");
-    const outgoing = createBubble({ role: "user", content });
+    const outgoing = createBubble({ role: "user", content, attachment: upload?.preview });
     const typing = document.createElement("div");
     typing.className = "wc-bubble wc-typing";
     typing.setAttribute("role", "status");
@@ -123,14 +139,14 @@
     scrollToLatest();
   }
 
-  async function run(method, message) {
+  async function run(method, message, upload) {
     if (busy) return false;
     busy = true;
     send.disabled = reset.disabled = true;
     status.textContent = "";
-    const pending = method === "POST" ? showPendingReply(message) : null;
+    const pending = method === "POST" ? showPendingReply(message, upload) : null;
     try {
-      const data = await call(method, message);
+      const data = await call(method, message, upload);
       if (pending) showAnswer(data.history, pending);
       else render(data.history);
       clearTimeout(expiryTimer);
@@ -148,7 +164,8 @@
       return false;
     } finally {
       busy = false;
-      send.disabled = reset.disabled = false;
+      send.disabled = preparingImage;
+      reset.disabled = false;
     }
   }
 
@@ -172,13 +189,20 @@
       hide.focus({ preventScroll: true });
       void run("GET");
     } else {
-      confirmBox.hidden = true;
+      setDeleteConfirmation(false);
       launch.focus({ preventScroll: true });
     }
   }
 
-  function showDeleteConfirmation(show) {
+  function setDeleteConfirmation(show) {
     confirmBox.hidden = !show;
+    for (const child of panel.children) {
+      if (child !== confirmBox) child.inert = show;
+    }
+  }
+
+  function showDeleteConfirmation(show) {
+    setDeleteConfirmation(show);
     (show ? cancel : reset).focus({ preventScroll: true });
   }
 
@@ -191,6 +215,9 @@
   });
   reset.addEventListener("click", () => showDeleteConfirmation(true));
   cancel.addEventListener("click", () => showDeleteConfirmation(false));
+  confirmBox.addEventListener("click", (event) => {
+    if (event.target === confirmBox) showDeleteConfirmation(false);
+  });
   confirmDelete.addEventListener("click", () => {
     showDeleteConfirmation(false);
     void run("DELETE");
@@ -200,14 +227,76 @@
     input.style.height = input.scrollHeight + 2 + "px";
   }
 
+  function setAttachment(upload) {
+    selectedImage = upload;
+    preview.hidden = !upload;
+    preview.replaceChildren();
+    if (!upload) return;
+    const image = document.createElement("img");
+    image.src = upload.preview;
+    image.alt = "Ảnh sắp gửi";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Bỏ ảnh");
+    remove.addEventListener("click", () => setAttachment(null));
+    preview.append(image, remove);
+  }
+
+  function encodePhoto(bitmap, maxSide, quality) {
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext("2d", { alpha: false });
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL("image/jpeg", quality);
+  }
+
+  attach.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files[0];
+    fileInput.value = "";
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15000000) {
+      status.textContent = "Chọn ảnh JPG, PNG hoặc WebP tối đa 15 MB.";
+      return;
+    }
+    preparingImage = true;
+    send.disabled = attach.disabled = true;
+    status.textContent = "Đang chuẩn bị ảnh…";
+    let bitmap;
+    try {
+      bitmap = await createImageBitmap(file);
+      let data = encodePhoto(bitmap, 1600, .79);
+      if (data.length > 860000) data = encodePhoto(bitmap, 1200, .69);
+      const small = encodePhoto(bitmap, 240, .68);
+      if (data.length > 860000 || small.length > 75000) throw new Error();
+      setAttachment({ data, preview: small });
+      status.textContent = "";
+    } catch {
+      status.textContent = "Không đọc được ảnh này. Anh/chị thử chọn ảnh khác nhé.";
+    } finally {
+      bitmap?.close();
+      preparingImage = false;
+      attach.disabled = false;
+      send.disabled = busy;
+    }
+  });
+
   input.addEventListener("input", resizeComposer);
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const question = input.value.trim();
-    if (!question || busy) return;
+    if ((!question && !selectedImage) || busy || preparingImage) return;
+    const upload = selectedImage;
+    setAttachment(null);
     input.value = "";
     resizeComposer();
-    if (!(await run("POST", question))) {
+    if (!(await run("POST", question, upload))) {
+      if (upload && !selectedImage) setAttachment(upload);
       const draft = input.value;
       input.value = draft ? question + "\n" + draft : question;
       resizeComposer();
