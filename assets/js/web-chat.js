@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=21";
+  style.href = "/assets/css/web-chat.css?v=22";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -27,7 +27,7 @@
     '<footer><button hidden class="wc-reset" type="button">Xóa cuộc trò chuyện</button></footer>' +
     '<div class="wc-shade" hidden><div class="wc-confirm" role="dialog" aria-labelledby="wc-confirm-title">' +
     '<strong id="wc-confirm-title">Xóa cuộc trò chuyện này?</strong>' +
-    '<p>Lịch sử chat sẽ được xóa.</p><div>' +
+    '<p>Bạn không thể hoàn tác sau khi xóa cuộc trò chuyện này.</p><div>' +
     '<button class="wc-cancel" type="button">Hủy</button>' +
     '<button class="wc-confirm-delete" type="button">Xác nhận xóa</button></div></div></div></section>';
   root.hidden = true;

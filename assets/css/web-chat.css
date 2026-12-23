@@ -194,8 +194,8 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   background: transparent;
 }
 #drcgf-web-chat .wc-confirm {
-  width: min(100%, 312px);
-  padding: 21px;
+  width: min(100%, 350px);
+  padding: clamp(16px, 5vw, 24px);
   border: 1px solid var(--wc-border);
   border-radius: 16px;
   background: white;
@@ -203,8 +203,9 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 }
 #drcgf-web-chat .wc-confirm p { margin: 4px 0 12px; color: var(--wc-muted); font-size: 14px; }
 #drcgf-web-chat .wc-confirm > div { display: flex; justify-content: flex-end; gap: 8px; }
-#drcgf-web-chat .wc-confirm button {
-  padding: 7px 12px;
+#drcgf-web-chat .wc-confirm > div > button {
+  min-height: 44px;
+  padding: 9px 16px;
   border: 0;
   border-radius: 10px;
   background: #edf4ff;
