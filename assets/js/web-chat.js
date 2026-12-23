@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=13";
+  style.href = "/assets/css/web-chat.css?v=14";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -32,6 +32,38 @@
     '<button class="wc-confirm-delete" type="button">Xác nhận xóa</button></div></div></div></section>';
   root.hidden = true;
   document.body.append(root);
+
+  const viewer = document.createElement("dialog");
+  viewer.className = "wc-image-viewer";
+  viewer.setAttribute("aria-label", "Xem ảnh");
+  viewer.innerHTML = '<img alt=""><button type="button" aria-label="Đóng ảnh">×</button>';
+  root.append(viewer);
+  const viewerImage = viewer.querySelector("img");
+  const viewerClose = viewer.querySelector("button");
+  viewerClose.addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("close", () => viewerImage.removeAttribute("src"));
+
+  function createPhoto(src, label) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "wc-photo";
+    button.setAttribute("aria-label", "Xem lớn: " + label);
+    const image = document.createElement("img");
+    image.src = src;
+    image.alt = label;
+    image.loading = "lazy";
+    button.append(image);
+    button.addEventListener("click", () => {
+      viewerImage.alt = label;
+      viewerImage.src = src;
+      viewer.showModal();
+      viewerClose.focus();
+    });
+    return button;
+  }
 
   const panel = root.querySelector(".wc-panel");
   const launch = root.querySelector(".wc-launch");
@@ -74,24 +106,12 @@
     text.textContent = entry.attachment ? entry.content.replace(/(?:\n)?\[Khách gửi ảnh\]$/, "") : entry.content;
     if (text.textContent) bubble.append(text);
     if (entry.attachment?.startsWith("data:image/jpeg;base64,")) {
-      const image = document.createElement("img");
-      image.src = entry.attachment;
-      image.alt = "Ảnh khách đã gửi";
-      bubble.append(image);
+      bubble.append(createPhoto(entry.attachment, "Ảnh khách đã gửi"));
     }
     for (const item of entry.images || []) {
       const url = new URL(item, location.origin);
       if (url.origin !== "https://drcgf.vn" || !url.pathname.startsWith("/img-fb/")) continue;
-      const link = document.createElement("a");
-      link.href = url.href;
-      link.target = "_blank";
-      link.rel = "noopener";
-      const image = document.createElement("img");
-      image.src = url.href;
-      image.alt = "Ảnh sản phẩm DR.CGF";
-      image.loading = "lazy";
-      link.append(image);
-      bubble.append(link);
+      bubble.append(createPhoto(url.href, "Ảnh sản phẩm DR.CGF"));
     }
     return bubble;
   }
@@ -112,7 +132,7 @@
 
   function showPendingReply(message, upload) {
     const content = message.replace(/(?:\+?84|0)(?:[ .()-]*\d){9}\b/g, "[số điện thoại]");
-    const outgoing = createBubble({ role: "user", content, attachment: upload?.preview });
+    const outgoing = createBubble({ role: "user", content, attachment: upload?.data });
     const typing = document.createElement("div");
     typing.className = "wc-bubble wc-typing";
     typing.setAttribute("role", "status");

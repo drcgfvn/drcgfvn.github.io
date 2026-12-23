@@ -368,3 +368,72 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 @media (hover: hover) {
   #drcgf-web-chat [data-wc-tip]:hover::after { visibility: visible; }
 }
+
+#drcgf-web-chat .wc-send,
+#drcgf-chat-launch { background: #0866ff; }
+#drcgf-web-chat .wc-send:hover,
+#drcgf-chat-launch:hover { background-color: #065ce8; }
+#drcgf-web-chat .wc-user { background: #0866ff; }
+#drcgf-web-chat .wc-bubble:not(.wc-user) { background: #eef2f7; }
+#drcgf-web-chat .wc-bubble:has(.wc-photo) {
+  background: transparent;
+  padding: 0;
+}
+#drcgf-web-chat .wc-bubble:has(.wc-photo) > div {
+  padding: 9px 13px;
+  border-radius: 15px;
+  background: #eef2f7;
+}
+#drcgf-web-chat .wc-user:has(.wc-photo) > div {
+  background: #0866ff;
+  color: #fff;
+}
+#drcgf-web-chat .wc-photo {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+#drcgf-web-chat .wc-photo + .wc-photo,
+#drcgf-web-chat .wc-bubble > div + .wc-photo { margin-top: 6px; }
+#drcgf-web-chat .wc-photo img { margin: 0; border-radius: 12px; }
+#drcgf-web-chat .wc-image-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+}
+#drcgf-web-chat .wc-image-viewer[open] { display: grid; place-items: center; }
+#drcgf-web-chat .wc-image-viewer::backdrop { background: rgb(0 0 0 / 92%); }
+#drcgf-web-chat .wc-image-viewer img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+#drcgf-web-chat .wc-image-viewer button {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #24384d;
+  color: white;
+  font: 400 28px/1 system-ui, sans-serif;
+}
