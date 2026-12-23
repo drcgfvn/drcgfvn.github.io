@@ -513,3 +513,11 @@
 
 // Shared view navigation for the existing company website.
 (function(){if(document.querySelector('script[src*="/view-switch.js"]'))return;var s=document.createElement("script");s.src="/assets/js/view-switch.js?v=6";s.defer=true;document.head.appendChild(s);})();
+
+(function () {
+  if (document.querySelector('script[src*="/assets/js/web-chat.js"]')) return;
+  var script = document.createElement("script");
+  script.src = "/assets/js/web-chat.js?v=1";
+  script.defer = true;
+  document.head.appendChild(script);
+})();
