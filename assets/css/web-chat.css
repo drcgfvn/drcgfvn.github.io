@@ -41,6 +41,7 @@
   width: min(380px, calc(100vw - 36px));
   height: min(555px, calc(100dvh - 100px));
   overflow: hidden;
+  position: relative;
   background: #fff;
   border: 1px solid var(--wc-border);
   border-radius: 22px;
@@ -175,26 +176,65 @@
 body:has(#top-link.back-to-top.drcgf-top-visible) #drcgf-web-chat:not(:has(.wc-panel:not([hidden]))) {
   right: max(64px, calc(env(safe-area-inset-right) + 52px));
 }
+#drcgf-web-chat .wc-confirm {
+  position: absolute;
+  inset: auto 12px 12px;
+  z-index: 2;
+  padding: 15px;
+  border: 1px solid var(--wc-border);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 32px #17396940;
+}
+#drcgf-web-chat .wc-confirm p { margin: 4px 0 12px; color: var(--wc-muted); font-size: 14px; }
+#drcgf-web-chat .wc-confirm > div { display: flex; justify-content: flex-end; gap: 8px; }
+#drcgf-web-chat .wc-confirm button {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #edf4ff;
+  color: var(--wc-ink);
+  font-size: 14px;
+}
+#drcgf-web-chat .wc-confirm .wc-confirm-delete { background: var(--wc-blue); color: white; }
+
 @media (max-width: 900px) {
   #drcgf-web-chat:not(:has(.wc-panel:not([hidden]))) {
     bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px));
   }
   #experience:not(.inspect) #mobile-categories.wc-category-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(92px, 1fr) minmax(0, 1.35fr) minmax(92px, 1fr);
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    pointer-events: none;
   }
   #mobile-categories.wc-category-row #mobile-category {
-    flex: 1 1 auto;
+    grid-column: 2;
     min-width: 0;
-    width: auto;
+    width: 100%;
+    pointer-events: auto;
+  }
+  #mobile-categories.wc-category-row #mobile-category-options {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    pointer-events: auto;
   }
   #mobile-categories.wc-category-row #drcgf-chat-launch {
-    flex: 0 0 auto;
+    grid-column: 3;
+    justify-self: end;
     min-height: 39px;
     margin: 0;
     padding: 0 11px;
     font-size: 12px;
     white-space: nowrap;
+    pointer-events: auto;
+    background: var(--wc-blue, #0866ff);
+    color: white;
   }
 }

@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=5";
+  style.href = "/assets/css/web-chat.css?v=6";
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
@@ -15,7 +15,12 @@
     '<p class="wc-status" role="status"></p>' +
     '<form><label for="wc-message">Câu hỏi của bạn</label><textarea id="wc-message" rows="1" maxlength="2000" placeholder="Nhập câu hỏi…" required></textarea>' +
     '<button class="wc-send" type="submit">Gửi</button></form>' +
-    '<footer><button class="wc-reset" type="button">Xóa cuộc trò chuyện</button></footer></section>';
+    '<footer><button class="wc-reset" type="button">Xóa cuộc trò chuyện</button></footer>' +
+    '<div class="wc-confirm" role="group" aria-labelledby="wc-confirm-title" hidden>' +
+    '<strong id="wc-confirm-title">Xóa cuộc trò chuyện này?</strong>' +
+    '<p>Lịch sử chat sẽ được xóa.</p><div>' +
+    '<button class="wc-cancel" type="button">Hủy</button>' +
+    '<button class="wc-confirm-delete" type="button">Xác nhận xóa</button></div></div></section>';
   root.hidden = true;
   document.body.append(root);
 
@@ -28,6 +33,9 @@
   const input = root.querySelector("textarea");
   const send = root.querySelector(".wc-send");
   const reset = root.querySelector(".wc-reset");
+  const confirmBox = root.querySelector(".wc-confirm");
+  const cancel = root.querySelector(".wc-cancel");
+  const confirmDelete = root.querySelector(".wc-confirm-delete");
   let busy = false;
   let expiryTimer;
   let displayed = [];
@@ -164,16 +172,29 @@
       hide.focus({ preventScroll: true });
       void run("GET");
     } else {
+      confirmBox.hidden = true;
       launch.focus({ preventScroll: true });
     }
+  }
+
+  function showDeleteConfirmation(show) {
+    confirmBox.hidden = !show;
+    (show ? cancel : reset).focus({ preventScroll: true });
   }
 
   launch.addEventListener("click", () => toggle(true));
   hide.addEventListener("click", () => toggle(false));
   panel.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") toggle(false);
+    if (event.key !== "Escape") return;
+    if (!confirmBox.hidden) showDeleteConfirmation(false);
+    else toggle(false);
   });
-  reset.addEventListener("click", () => void run("DELETE"));
+  reset.addEventListener("click", () => showDeleteConfirmation(true));
+  cancel.addEventListener("click", () => showDeleteConfirmation(false));
+  confirmDelete.addEventListener("click", () => {
+    showDeleteConfirmation(false);
+    void run("DELETE");
+  });
   function resizeComposer() {
     input.style.height = "auto";
     input.style.height = input.scrollHeight + 2 + "px";
