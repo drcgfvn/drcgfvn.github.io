@@ -122,10 +122,10 @@
   function render(messages) {
     displayed = messages;
     reset.hidden = messages.length === 0;
-    const entries = messages.length ? messages : [{
+    const greeting = {
       role: "assistant", content: "Dạ em chào anh/chị! Anh/chị muốn tìm hiểu sản phẩm, được tư vấn theo tình trạng da hay cần hỗ trợ đặt hàng ạ?"
-    }];
-    history.replaceChildren(...entries.map(createBubble));
+    };
+    history.replaceChildren(...[greeting, ...messages].map(createBubble));
     scrollToLatest();
   }
 
@@ -156,8 +156,7 @@
       render(messages);
       return;
     }
-    const removeCount = displayed.length ? trimmed : 1;
-    for (let index = 0; index < removeCount; index++) history.firstElementChild.remove();
+    for (let index = 0; index < trimmed; index++) history.children[1].remove();
     pending.outgoing.replaceWith(createBubble(messages.at(-2)));
     pending.typing.replaceWith(createBubble(messages.at(-1)));
     displayed = messages;
