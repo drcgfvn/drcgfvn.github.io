@@ -82,6 +82,7 @@
   const confirmDelete = root.querySelector(".wc-confirm-delete");
   let busy = false;
   let opened = false;
+  let greetingTimer;
   let audio;
 
   function enableSound() {
@@ -165,6 +166,11 @@
   }
 
   function showPendingReply(message, upload) {
+    if (!opened && history.firstElementChild?.hidden) {
+      clearTimeout(greetingTimer);
+      history.firstElementChild.hidden = false;
+      opened = true;
+    }
     const outgoing = createBubble({ role: "user", content: message, attachment: upload?.data });
     const typing = document.createElement("div");
     typing.className = "wc-bubble wc-typing";
@@ -251,19 +257,22 @@
       const ready = enableSound();
       hide.focus({ preventScroll: true });
       if (!opened && !displayed.length) {
-        opened = true;
-        history.firstElementChild?.classList.add("wc-greeting-enter");
-        void ready.then(() => {
-          const greeting = history.firstElementChild;
-          setTimeout(() => {
-            if (!panel.hidden && greeting?.isConnected && !displayed.length && !busy) incomingSound();
-          }, 350);
-        });
+        const greeting = history.firstElementChild;
+        greeting.hidden = true;
+        clearTimeout(greetingTimer);
+        greetingTimer = setTimeout(() => {
+          if (panel.hidden || !greeting.isConnected) return;
+          opened = true;
+          greeting.classList.add("wc-greeting-enter");
+          greeting.hidden = false;
+          void ready.then(() => { if (!panel.hidden && !displayed.length && !busy) incomingSound(); });
+        }, 550);
         return;
       }
       opened = true;
       void run("GET");
     } else {
+      clearTimeout(greetingTimer);
       setDeleteConfirmation(false);
       launch.focus({ preventScroll: true });
     }
