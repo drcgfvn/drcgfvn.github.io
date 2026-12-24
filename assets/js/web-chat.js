@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=56";
+  style.href = "/assets/css/web-chat.css?v=57";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -19,7 +19,7 @@
     '<p class="wc-status" role="status"></p>' +
     '<div class="wc-attachment" hidden></div>' +
     '<form><label for="wc-message">Câu hỏi của bạn</label>' +
-    '<input class="wc-file" type="file" accept="image/jpeg,image/png,image/webp" hidden>' +
+    '<input class="wc-file" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>' +
     '<button class="wc-attach" type="button" aria-label="Đính kèm ảnh" data-wc-tip="Đính kèm ảnh"><span class="wc-icon-label">Đính kèm ảnh</span>' +
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-4 5 5"/></svg></button>' +
     '<textarea id="wc-message" rows="1" maxlength="2000" placeholder="Nhập câu hỏi…"></textarea>' +
@@ -118,13 +118,15 @@
   }
   let expiryTimer;
   let displayed = [];
-  let selectedImage = null;
+  const maxPhotos = 5;
+  const photoTypes = ["image/jpeg", "image/png", "image/webp"];
+  let selectedImages = [];
   let preparingImage = false;
 
-  async function call(method, message, upload) {
+  async function call(method, message, uploads = []) {
     const response = await fetch("/api/tu-van", {
       method, credentials: "same-origin", cache: "no-store",
-      ...(method === "POST" ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, image: upload }) } : {})
+      ...(method === "POST" ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, photos: uploads.map(({ data, preview }) => ({ data, preview })) }) } : {})
     });
     const data = await response.json().catch(() => null);
     if (!response.ok || !Array.isArray(data?.history)) {
@@ -137,12 +139,14 @@
     const bubble = document.createElement("div");
     bubble.className = entry.role === "user" ? "wc-bubble wc-user" : "wc-bubble";
     const text = document.createElement("div");
-    text.textContent = entry.attachment ? entry.content.replace(/(?:\n)?\[Khách gửi ảnh\]$/, "") : entry.content;
+    const photos = entry.photos || (entry.attachment ? [entry] : []);
+    text.textContent = photos.length ? entry.content.replace(/(?:\n)?\[Khách gửi (?:\d+ )?ảnh\]$/, "") : entry.content;
     if (text.textContent) bubble.append(text);
-    if (entry.attachment?.startsWith("data:image/jpeg;base64,")) {
-      const fullSize = entry.photoId ? "/api/tu-van?photo=" + encodeURIComponent(entry.photoId) : entry.attachment;
-      bubble.append(createPhoto(entry.attachment, "Ảnh khách đã gửi", fullSize));
-    }
+    photos.forEach(({ attachment, photoId, fullSize }, index) => {
+      if (!attachment?.startsWith("data:image/jpeg;base64,")) return;
+      const src = photoId ? "/api/tu-van?photo=" + encodeURIComponent(photoId) : fullSize || attachment;
+      bubble.append(createPhoto(attachment, "Ảnh khách đã gửi " + (index + 1), src));
+    });
     for (const item of entry.images || []) {
       const url = new URL(item, location.origin);
       if (url.origin !== "https://drcgf.vn" || !url.pathname.startsWith("/img-fb/")) continue;
@@ -169,13 +173,16 @@
     scrollToLatest();
   }
 
-  function showPendingReply(message, upload) {
+  function showPendingReply(message, uploads) {
     if (!opened && history.firstElementChild?.hidden) {
       clearTimeout(greetingTimer);
       history.firstElementChild.hidden = false;
       opened = true;
     }
-    const outgoing = createBubble({ role: "user", content: message, attachment: upload?.data });
+    const outgoing = createBubble({
+      role: "user", content: message,
+      photos: uploads.map(({ data, preview }) => ({ attachment: preview, fullSize: data }))
+    });
     const typing = document.createElement("div");
     typing.className = "wc-bubble wc-typing";
     typing.setAttribute("role", "status");
@@ -208,17 +215,17 @@
     scrollToLatest();
   }
 
-  async function run(method, message, upload) {
+  async function run(method, message, uploads = []) {
     if (busy) return false;
     busy = true;
     send.disabled = reset.disabled = true;
     status.textContent = "";
-    const pending = method === "POST" ? showPendingReply(message, upload) : null;
+    const pending = method === "POST" ? showPendingReply(message, uploads) : null;
     try {
       const minimumTypingTime = pending
         ? new Promise((resolve) => setTimeout(resolve, 1800))
         : null;
-      const [data] = await Promise.all([call(method, message, upload), minimumTypingTime]);
+      const [data] = await Promise.all([call(method, message, uploads), minimumTypingTime]);
       if (pending) {
         showAnswer(data.history, pending);
         if (data.history.at(-1)?.role === "assistant") incomingSound();
@@ -324,20 +331,26 @@
     if (keepAtBottom) scrollToLatest();
   }
 
-  function setAttachment(upload) {
-    selectedImage = upload;
-    preview.hidden = !upload;
+  function setAttachments(uploads) {
+    selectedImages = uploads;
+    preview.hidden = !uploads.length;
     preview.replaceChildren();
-    if (!upload) return;
-    const image = document.createElement("img");
-    image.src = upload.preview;
-    image.alt = "Ảnh sắp gửi";
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", "Bỏ ảnh");
-    remove.addEventListener("click", () => setAttachment(null));
-    preview.append(image, remove);
+    uploads.forEach((upload, index) => {
+      const tile = document.createElement("div");
+      tile.className = "wc-attachment-tile";
+      const image = document.createElement("img");
+      image.src = upload.preview;
+      image.alt = "Ảnh sắp gửi " + (index + 1);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "×";
+      remove.setAttribute("aria-label", "Bỏ ảnh " + (index + 1));
+      remove.addEventListener("click", () => {
+        if (!preparingImage) setAttachments(selectedImages.filter((item) => item !== upload));
+      });
+      tile.append(image, remove);
+      preview.append(tile);
+    });
   }
 
   function encodePhoto(bitmap, maxSide, quality) {
@@ -353,31 +366,61 @@
     return canvas.toDataURL("image/jpeg", quality);
   }
 
-  async function prepareAttachment(file) {
-    if (!file || preparingImage) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15000000) {
-      status.textContent = "Chọn ảnh JPG, PNG hoặc WebP tối đa 15 MB.";
+  async function encodeAttachment(file, previous) {
+    const bitmap = await createImageBitmap(file);
+    try {
+      const limit = previous ? 420000 : 860000;
+      let data = previous ? encodePhoto(bitmap, 1200, .69) : encodePhoto(bitmap, 1600, .79);
+      if (data.length > limit) data = previous ? encodePhoto(bitmap, 1000, .58) : encodePhoto(bitmap, 1200, .69);
+      if (previous && data.length > limit) data = encodePhoto(bitmap, 720, .52);
+      if (data.length > limit) throw new Error();
+
+      let small = previous?.preview || encodePhoto(bitmap, 440, .83);
+      if (small.length > 75000) small = encodePhoto(bitmap, 360, .76);
+      if (small.length > 75000) small = encodePhoto(bitmap, 240, .68);
+      if (small.length > 75000) throw new Error();
+      return { file, data, preview: small };
+    } finally {
+      bitmap.close();
+    }
+  }
+
+  async function prepareAttachments(files) {
+    if (!files.length || preparingImage) return;
+    const available = maxPhotos - selectedImages.length;
+    const valid = files.filter((file) => photoTypes.includes(file.type) && file.size <= 15000000);
+    if (!available || !valid.length) {
+      status.textContent = available ? "Chọn ảnh JPG, PNG hoặc WebP tối đa 15 MB mỗi ảnh." : "Mỗi tin nhắn gửi tối đa 5 ảnh.";
       return;
     }
     preparingImage = true;
     send.disabled = attach.disabled = true;
     status.textContent = "Đang chuẩn bị ảnh…";
-    let bitmap;
+    const uploads = [...selectedImages];
+    let skipped = valid.length !== files.length;
     try {
-      bitmap = await createImageBitmap(file);
-      let data = encodePhoto(bitmap, 1600, .79);
-      if (data.length > 860000) data = encodePhoto(bitmap, 1200, .69);
-      let small = encodePhoto(bitmap, 440, .83);
-      if (small.length > 75000) small = encodePhoto(bitmap, 360, .76);
-      if (small.length > 75000) small = encodePhoto(bitmap, 240, .68);
-      if (data.length > 860000 || small.length > 75000) throw new Error();
-      setAttachment({ data, preview: small });
+      for (const file of valid) {
+        if (uploads.length === maxPhotos) break;
+        try {
+          uploads.push(await encodeAttachment(file));
+        } catch {
+          skipped = true;
+        }
+      }
+      // Preserve the full-size version unless the batch exceeds the request budget.
+      if (uploads.reduce((sum, upload) => sum + upload.data.length + upload.preview.length, 0) > 2480000) {
+        for (let index = 0; index < uploads.length; index++) {
+          const upload = uploads[index];
+          if (upload.data.length > 420000) uploads[index] = await encodeAttachment(upload.file, upload);
+        }
+      }
+      setAttachments(uploads);
       if (!panel.hidden) input.focus({ preventScroll: true });
-      status.textContent = "";
+      status.textContent = valid.length > available ? "Mỗi tin nhắn gửi tối đa 5 ảnh."
+        : skipped ? "Một số ảnh không đọc được hoặc vượt giới hạn 15 MB." : "";
     } catch {
-      status.textContent = "Không đọc được ảnh này. Anh/chị thử chọn ảnh khác nhé.";
+      status.textContent = "Nhóm ảnh quá lớn. Anh/chị thử chọn ít ảnh hơn hoặc dùng ảnh nhỏ hơn nhé.";
     } finally {
-      bitmap?.close();
       preparingImage = false;
       attach.disabled = false;
       send.disabled = busy;
@@ -386,16 +429,18 @@
 
   attach.addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", () => {
-    const file = fileInput.files[0];
+    const files = Array.from(fileInput.files);
     fileInput.value = "";
-    void prepareAttachment(file);
+    void prepareAttachments(files);
   });
   input.addEventListener("paste", (event) => {
     const clipboard = event.clipboardData;
     if (!clipboard) return;
-    const image = Array.from(clipboard.files).find((file) => file.type.startsWith("image/"))
-      || Array.from(clipboard.items).find((item) => item.kind === "file" && item.type.startsWith("image/"))?.getAsFile();
-    if (!image) return;
+    const files = Array.from(clipboard.files).filter((file) => file.type.startsWith("image/"));
+    const images = files.length ? files : Array.from(clipboard.items)
+      .filter((item) => item.kind === "file" && item.type.startsWith("image/"))
+      .map((item) => item.getAsFile()).filter(Boolean);
+    if (!images.length) return;
     event.preventDefault();
 
     const text = clipboard.getData("text/plain");
@@ -405,7 +450,7 @@
       input.setRangeText(text.slice(0, available), selectionStart, selectionEnd, "end");
       resizeComposer();
     }
-    void prepareAttachment(image);
+    void prepareAttachments(images);
   });
 
   panel.addEventListener("dragover", (event) => {
@@ -424,7 +469,7 @@
     const files = Array.from(event.dataTransfer?.files || []);
     if (!files.length) return;
     event.preventDefault();
-    void prepareAttachment(files.find((file) => file.type.startsWith("image/")) || files[0]);
+    void prepareAttachments(files);
   });
 
   input.addEventListener("pointerdown", (event) => {
@@ -443,13 +488,13 @@
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const question = input.value.trim();
-    if ((!question && !selectedImage) || busy || preparingImage) return;
-    const upload = selectedImage;
-    setAttachment(null);
+    if ((!question && !selectedImages.length) || busy || preparingImage) return;
+    const uploads = selectedImages;
+    setAttachments([]);
     input.value = "";
     resizeComposer();
-    if (!(await run("POST", question, upload))) {
-      if (upload && !selectedImage) setAttachment(upload);
+    if (!(await run("POST", question, uploads))) {
+      if (uploads.length && !selectedImages.length && !preparingImage) setAttachments(uploads);
       const draft = input.value;
       input.value = draft ? question + "\n" + draft : question;
       resizeComposer();
