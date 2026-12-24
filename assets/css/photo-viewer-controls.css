@@ -48,17 +48,20 @@ body #drcgf-image-lightbox .drcgf-lightbox-fullscreen {
 }
 
 /* Keep the round rim on a single surface, including inside 3D content windows. */
-body #notification-viewer[open] form button,
-html body #drcgf-image-lightbox.is-open :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen),
-html[data-site-window] body #drcgf-image-lightbox.is-open :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen) {
+body #notification-viewer[open] :is(form button,.viewer-prev,.viewer-next),
+html body #drcgf-image-lightbox.is-open :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen,.drcgf-lightbox-prev,.drcgf-lightbox-next),
+html[data-site-window] body #drcgf-image-lightbox.is-open :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen,.drcgf-lightbox-prev,.drcgf-lightbox-next) {
   border: 0!important;
   background: #263e68!important;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 48%)!important;
   backdrop-filter: none!important;
-  transform: none!important;
 }
-body #notification-viewer[open] form button:focus-visible,
-html body #drcgf-image-lightbox.is-open :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen):focus-visible {
+body #notification-viewer[open] :is(form button,.viewer-prev,.viewer-next):focus-visible,
+html body #drcgf-image-lightbox.is-open :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen,.drcgf-lightbox-prev,.drcgf-lightbox-next):focus-visible {
   outline: 2px solid #b5dcff!important;
   outline-offset: 2px;
+}
+
+body:has(#drcgf-image-lightbox.is-open [aria-describedby~="drcgf-site-tooltip"]) #drcgf-site-tooltip {
+  z-index: 2147482001;
 }
