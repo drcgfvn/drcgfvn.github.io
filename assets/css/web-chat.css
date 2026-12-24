@@ -256,8 +256,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
     justify-self: end;
     min-height: 44px;
     margin: 0;
-    padding: 0 11px;
-    font-size: 12px;
+    padding: 0 6px;
     white-space: nowrap;
     pointer-events: auto;
     color: white;
@@ -512,14 +511,16 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   stroke-linejoin: round;
 }
 @media (max-width: 900px) {
-  #mobile-categories.wc-category-row #drcgf-chat-launch {
+  body[data-view="3d"] #drcgf-chat-launch {
     gap: 4px;
-    width: 100%;
+    width: var(--wc-row-side);
+    min-height: 44px;
     padding: 0 6px;
+    font-size: 12px;
   }
-  #mobile-categories.wc-category-row #drcgf-chat-launch strong { font-size: 12px; }
-  #mobile-categories.wc-category-row #drcgf-chat-launch small { font-size: 10px; }
-  #mobile-categories.wc-category-row .wc-launch-icon { width: 15px; height: 15px; }
+  body[data-view="3d"] #drcgf-chat-launch strong { font-size: 12px; }
+  body[data-view="3d"] #drcgf-chat-launch small { font-size: 10px; }
+  body[data-view="3d"] #drcgf-chat-launch .wc-launch-icon { width: 15px; height: 15px; }
 }
 @media (max-width: 900px) {
   body:not([data-view="3d"]) #drcgf-chat-launch {
