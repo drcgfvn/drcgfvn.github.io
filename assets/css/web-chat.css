@@ -615,3 +615,8 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
     height: 8px;
   }
 }
+
+/* The shared tooltip floats above chat photos without clipping at the scroll area. */
+body:has(#drcgf-web-chat .wc-photo[aria-describedby~="drcgf-site-tooltip"]) #drcgf-site-tooltip {
+  z-index: 2147482001;
+}
