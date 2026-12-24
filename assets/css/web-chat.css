@@ -569,7 +569,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
     position: relative;
     justify-content: center;
     height: 40px;
-    padding-inline: 18px;
+    padding-inline: 13px;
     font-size: 13px;
   }
   #mobile-categories.wc-category-row #mobile-category > span {
@@ -580,18 +580,20 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   }
   #mobile-categories.wc-category-row #mobile-category .icon {
     position: absolute;
-    inset-inline-end: 3px;
+    inset-inline-end: 1px;
+    width: 11px;
+    height: 11px;
   }
 }
 @media (max-width: 370px) {
   body[data-view="3d"] { --wc-row-side: min(128px, calc((100vw - 108px) / 2)); }
   #mobile-categories.wc-category-row #mobile-category {
-    padding-inline: 10px;
+    padding-inline: 7px;
     font-size: 12px;
   }
   #mobile-categories.wc-category-row #mobile-category .icon {
     inset-inline-end: 1px;
-    width: 9px;
-    height: 9px;
+    width: 6px;
+    height: 6px;
   }
 }
