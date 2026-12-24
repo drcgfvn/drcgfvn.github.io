@@ -238,6 +238,8 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   }
   #mobile-categories.wc-category-row > .category-select {
     grid-column: 2;
+    justify-self: center;
+    width: min(100%, 136px);
     min-width: 0;
   }
   #mobile-categories.wc-category-row #mobile-category {
@@ -561,7 +563,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   body[data-view="3d"] {
     --wc-controls-width: 110px;
     --wc-controls-height: 40px;
-    --wc-launch-width: min(128px, calc((100vw - 126px) / 2));
+    --wc-launch-width: 150px;
   }
   body:has(#mobile-categories.wc-category-row) #drcgf-view-switch.is-showroom {
     box-sizing: border-box;
@@ -573,10 +575,12 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
     align-items: center;
   }
   #mobile-categories.wc-category-row #mobile-category {
-    position: relative;
+    display: flex;
+    align-items: center;
     justify-content: center;
+    gap: 3px;
     height: var(--wc-controls-height);
-    padding-inline: 13px;
+    padding-inline: 2px;
     font-size: 13px;
   }
   #mobile-categories.wc-category-row #mobile-category > span {
@@ -585,27 +589,20 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  #mobile-categories.wc-category-row #mobile-category::before,
   #mobile-categories.wc-category-row #mobile-category .icon {
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-end: 7px;
-    translate: 0 -50%;
-    width: 11px;
-    height: 11px;
+    flex: 0 0 9px;
+    width: 9px;
+    height: 9px;
   }
+  #mobile-categories.wc-category-row #mobile-category::before { content: ""; }
 }
 @media (max-width: 600px) {
-  body[data-view="3d"] { --wc-controls-width: 88px; }
+  body[data-view="3d"] {
+    --wc-controls-width: 88px;
+    --wc-launch-width: min(150px, calc(100vw - 202px));
+  }
 }
 @media (max-width: 370px) {
-  body[data-view="3d"] { --wc-launch-width: min(128px, calc((100vw - 108px) / 2)); }
-  #mobile-categories.wc-category-row #mobile-category {
-    padding-inline: 7px;
-    font-size: 12px;
-  }
-  #mobile-categories.wc-category-row #mobile-category .icon {
-    inset-inline-end: 4px;
-    width: 7px;
-    height: 7px;
-  }
+  #mobile-categories.wc-category-row #mobile-category { font-size: 12px; }
 }
