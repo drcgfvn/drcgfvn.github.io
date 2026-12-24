@@ -375,7 +375,7 @@ function setGroupFilter(index) {
   tableTooltip.hidden = true;
   groupFilter = index;
   mobileCategory.value=index === null ? 'all' : String(index);
-  mobileCategory.querySelector('span').textContent=index === null ? 'Tất cả sản phẩm' : groups[index];
+  mobileCategory.querySelector('span').textContent=index === null ? 'Danh mục' : groups[index];
   mobileCategoryButtons.forEach(button=>button.setAttribute('aria-selected',String(button.value===mobileCategory.value)));
   closeMobileCategories();
   hovered = -1;
