@@ -560,19 +560,22 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 @media (max-width: 900px) {
   body[data-view="3d"] {
     --wc-controls-width: 110px;
+    --wc-controls-height: 40px;
     --wc-launch-width: min(128px, calc((100vw - 126px) / 2));
   }
   body:has(#mobile-categories.wc-category-row) #drcgf-view-switch.is-showroom {
     box-sizing: border-box;
     width: var(--wc-controls-width);
-    height: 44px;
+    height: var(--wc-controls-height);
+    margin-bottom: 2px;
+    padding-block: 2px;
     justify-content: center;
     align-items: center;
   }
   #mobile-categories.wc-category-row #mobile-category {
     position: relative;
     justify-content: center;
-    height: 40px;
+    height: var(--wc-controls-height);
     padding-inline: 13px;
     font-size: 13px;
   }
