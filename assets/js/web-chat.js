@@ -346,11 +346,8 @@
     return canvas.toDataURL("image/jpeg", quality);
   }
 
-  attach.addEventListener("click", () => fileInput.click());
-  fileInput.addEventListener("change", async () => {
-    const file = fileInput.files[0];
-    fileInput.value = "";
-    if (!file) return;
+  async function prepareAttachment(file) {
+    if (!file || preparingImage) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 15000000) {
       status.textContent = "Chọn ảnh JPG, PNG hoặc WebP tối đa 15 MB.";
       return;
@@ -376,6 +373,30 @@
       attach.disabled = false;
       send.disabled = busy;
     }
+  }
+
+  attach.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+    fileInput.value = "";
+    void prepareAttachment(file);
+  });
+  input.addEventListener("paste", (event) => {
+    const clipboard = event.clipboardData;
+    if (!clipboard) return;
+    const image = Array.from(clipboard.files).find((file) => file.type.startsWith("image/"))
+      || Array.from(clipboard.items).find((item) => item.kind === "file" && item.type.startsWith("image/"))?.getAsFile();
+    if (!image) return;
+    event.preventDefault();
+
+    const text = clipboard.getData("text/plain");
+    if (text) {
+      const { selectionStart, selectionEnd, maxLength, value } = input;
+      const available = Math.max(0, maxLength - value.length + selectionEnd - selectionStart);
+      input.setRangeText(text.slice(0, available), selectionStart, selectionEnd, "end");
+      resizeComposer();
+    }
+    void prepareAttachment(image);
   });
 
   input.addEventListener("pointerdown", (event) => {
