@@ -11,9 +11,9 @@
   document.head.append(style);
   const root = document.createElement("div");
   root.id = "drcgf-web-chat";
-  root.innerHTML = '<button id="drcgf-chat-launch" class="wc-launch" type="button" aria-expanded="false" aria-controls="wc-panel" aria-label="Chat tư vấn, chuyên gia 24/7"><svg class="wc-launch-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H9l-5 3v-5a7.5 7.5 0 0 1 5-13h4a7.5 7.5 0 0 1 7.5 7.5Z"/><path d="M8.5 11.5h7"/></svg><span><strong>Chat tư vấn</strong><small>Chuyên gia 24/7</small></span></button>' +
-    '<section id="wc-panel" class="wc-panel" aria-label="Tư vấn cùng chuyên gia DR.CGF" hidden>' +
-    '<header><div><img class="wc-brand" src="/favicon.png" width="38" height="38" alt="DR.CGF"><span><strong>Tư vấn cùng chuyên gia</strong><small>Sản phẩm, chăm sóc da, mua hàng</small></span></div>' +
+  root.innerHTML = '<button id="drcgf-chat-launch" class="wc-launch" type="button" aria-expanded="false" aria-controls="wc-panel"><svg class="wc-launch-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 11.5a8 8 0 0 1-8 8h-3l-5 2v-4.5a8 8 0 0 1 5-13.5h3a8 8 0 0 1 8 8Z"/><circle cx="8.5" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="11.5" r=".9" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor" stroke="none"/></svg><span><strong>Chat tư vấn</strong><small>cùng chuyên gia</small></span></button>' +
+    '<section id="wc-panel" class="wc-panel" aria-labelledby="wc-title" hidden>' +
+    '<header><div><img class="wc-brand" src="/favicon.png" width="38" height="38" alt="DR.CGF"><span><strong id="wc-title">Chuyên gia DR.CGF</strong><small>Tư vấn sản phẩm, chăm sóc da, đặt hàng</small></span></div>' +
     '<button class="wc-hide" type="button" aria-label="Thu nhỏ" data-wc-tip="Thu nhỏ"><span class="wc-icon-label">Thu nhỏ</span><svg class="wc-close-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"/></svg></button></header>' +
     '<div class="wc-history" role="log" aria-live="polite"></div>' +
     '<p class="wc-status" role="status"></p>' +
