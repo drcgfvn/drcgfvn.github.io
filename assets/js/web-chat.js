@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=54";
+  style.href = "/assets/css/web-chat.css?v=55";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -406,6 +406,23 @@
       resizeComposer();
     }
     void prepareAttachment(image);
+  });
+
+  form.addEventListener("dragover", (event) => {
+    if (!event.dataTransfer?.types.includes("Files")) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+    form.classList.add("wc-drop-active");
+  });
+  form.addEventListener("dragleave", (event) => {
+    if (!form.contains(event.relatedTarget)) form.classList.remove("wc-drop-active");
+  });
+  form.addEventListener("drop", (event) => {
+    form.classList.remove("wc-drop-active");
+    const files = Array.from(event.dataTransfer?.files || []);
+    if (!files.length) return;
+    event.preventDefault();
+    void prepareAttachment(files.find((file) => file.type.startsWith("image/")) || files[0]);
   });
 
   input.addEventListener("pointerdown", (event) => {

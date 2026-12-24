@@ -142,3 +142,18 @@ body[data-view="3d"] .top .brand::after{
  #experience:not(.inspect) #table-controls{bottom:var(--sm3-tools-bottom,172px)}
  #experience:not(.inspect) #render{top:135px;--overview-reserve:calc(var(--sm3-tools-bottom,172px) + 40px)}
 }
+
+/* The compact menu stays next to the catalogue button at every narrow width. */
+@media (width < 1150px) {
+  .top { overflow: visible; }
+  .top-nav #sm3-toggle { position: static; flex-shrink: 0; }
+  .top #sm3-nav {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto auto;
+    width: min(360px, 100%);
+    max-height: calc(100dvh - 110px);
+  }
+}
+@media (901px <= width < 1150px) {
+  .top-nav #sm3-toggle { height: 39px; padding-inline: 12px; }
+}

@@ -624,3 +624,8 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 body:has(#drcgf-web-chat .wc-photo[aria-describedby~="drcgf-site-tooltip"]) #drcgf-site-tooltip {
   z-index: 2147482001;
 }
+
+#drcgf-web-chat form.wc-drop-active textarea {
+  background: #edf5ff;
+  border-color: #0866ff;
+}
