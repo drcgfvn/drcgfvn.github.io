@@ -452,7 +452,6 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   border-radius: 50%;
   background: #24384d;
   color: white;
-  font: 400 28px/1 system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: no-preference) {

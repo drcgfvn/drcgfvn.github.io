@@ -46,3 +46,19 @@ body #drcgf-image-lightbox .drcgf-lightbox-close {
 body #drcgf-image-lightbox .drcgf-lightbox-fullscreen {
   right:calc(max(12px,env(safe-area-inset-right)) + 46px)!important;
 }
+
+/* Keep the round rim on a single surface, including inside 3D content windows. */
+body #notification-viewer form button,
+html body #drcgf-image-lightbox :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen),
+html[data-site-window] body #drcgf-image-lightbox :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen) {
+  border: 0!important;
+  background: #263e68!important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 48%)!important;
+  backdrop-filter: none!important;
+  transform: none!important;
+}
+body #notification-viewer form button:focus-visible,
+html body #drcgf-image-lightbox :is(.drcgf-lightbox-close,.drcgf-lightbox-fullscreen):focus-visible {
+  outline: 2px solid #b5dcff!important;
+  outline-offset: 2px;
+}

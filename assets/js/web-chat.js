@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=50";
+  style.href = "/assets/css/web-chat.css?v=51";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -36,7 +36,7 @@
   const viewer = document.createElement("dialog");
   viewer.className = "wc-image-viewer";
   viewer.setAttribute("aria-label", "Xem ảnh");
-  viewer.innerHTML = '<img alt=""><button type="button" aria-label="Đóng ảnh">×</button>';
+  viewer.innerHTML = '<img alt=""><button type="button" aria-label="Đóng ảnh"><svg class="wc-close-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"/></svg></button>';
   root.append(viewer);
   const viewerImage = viewer.querySelector("img");
   const viewerClose = viewer.querySelector("button");
