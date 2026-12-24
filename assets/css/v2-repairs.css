@@ -59,3 +59,9 @@ body #main-menu .nav .sub-menu>li>a:hover,body #main-menu .nav ul.children>li>a:
 }
 /* Zoom is controlled independently of the selected class, so fade-out never resets it. */
 #slider-247421510 .drcgf-slide-desktop {animation:none!important}
+
+@media (min-width: 885px) and (max-width: 1023px) {
+  body #header #wide-nav .nav > li.has-dropdown:has(> a[href*="/category/tin-tuc"]) > ul.sub-menu.nav-dropdown {
+    max-width: calc(50vw - 260px)!important;
+  }
+}

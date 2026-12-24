@@ -187,7 +187,7 @@
 body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   bottom: max(78px, calc(env(safe-area-inset-bottom) + 66px)) !important;
 }
-@media (min-width: 901px) {
+@media (min-width: 885px) {
   body:not([data-view="3d"]):has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
     bottom: max(108px, calc(env(safe-area-inset-bottom) + 96px)) !important;
   }
