@@ -625,7 +625,11 @@ body:has(#drcgf-web-chat .wc-photo[aria-describedby~="drcgf-site-tooltip"]) #drc
   z-index: 2147482001;
 }
 
-#drcgf-web-chat form.wc-drop-active textarea {
+#drcgf-web-chat .wc-panel.wc-drop-active {
+  outline: 2px dashed #0866ff;
+  outline-offset: -3px;
+}
+#drcgf-web-chat .wc-panel.wc-drop-active textarea {
   background: #edf5ff;
   border-color: #0866ff;
 }

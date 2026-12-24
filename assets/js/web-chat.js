@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=55";
+  style.href = "/assets/css/web-chat.css?v=56";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -408,17 +408,19 @@
     void prepareAttachment(image);
   });
 
-  form.addEventListener("dragover", (event) => {
+  panel.addEventListener("dragover", (event) => {
     if (!event.dataTransfer?.types.includes("Files")) return;
     event.preventDefault();
     event.dataTransfer.dropEffect = "copy";
-    form.classList.add("wc-drop-active");
+    panel.classList.add("wc-drop-active");
   });
-  form.addEventListener("dragleave", (event) => {
-    if (!form.contains(event.relatedTarget)) form.classList.remove("wc-drop-active");
+  panel.addEventListener("dragleave", (event) => {
+    if (!(event.relatedTarget instanceof Node) || !panel.contains(event.relatedTarget)) {
+      panel.classList.remove("wc-drop-active");
+    }
   });
-  form.addEventListener("drop", (event) => {
-    form.classList.remove("wc-drop-active");
+  panel.addEventListener("drop", (event) => {
+    panel.classList.remove("wc-drop-active");
     const files = Array.from(event.dataTransfer?.files || []);
     if (!files.length) return;
     event.preventDefault();
