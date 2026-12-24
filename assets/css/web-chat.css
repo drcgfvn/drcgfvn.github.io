@@ -537,14 +537,6 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
     padding: 11px 19px;
   }
 }
-@media (min-width: 601px) and (max-width: 900px) {
-  #experience:not(.inspect) #mobile-categories.wc-category-row {
-    left: 20px;
-    right: 20px;
-    bottom: 22px;
-    min-height: 44px;
-  }
-}
 @media (max-width: 350px) {
   #experience:not(.inspect) #mobile-categories.wc-category-row {
     gap: 4px;
