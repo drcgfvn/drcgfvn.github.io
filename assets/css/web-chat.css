@@ -579,5 +579,14 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   }
 }
 @media (max-width: 350px) {
-  body[data-view="3d"] { --wc-row-side: 105px; }
+  body[data-view="3d"] { --wc-row-side: 104px; }
+  #mobile-categories.wc-category-row #mobile-category {
+    gap: 3px;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  #mobile-categories.wc-category-row #mobile-category .icon {
+    width: 11px;
+    height: 11px;
+  }
 }
