@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=43";
+  style.href = "/assets/css/web-chat.css?v=44";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -153,6 +153,10 @@
 
   function scrollToLatest() {
     history.scrollTop = history.scrollHeight;
+  }
+
+  function historyAtBottom() {
+    return history.scrollHeight - history.clientHeight - history.scrollTop <= 2;
   }
 
   function render(messages) {
@@ -314,8 +318,10 @@
     void run("DELETE");
   });
   function resizeComposer() {
+    const keepAtBottom = historyAtBottom();
     input.style.height = "auto";
     input.style.height = input.scrollHeight + 2 + "px";
+    if (keepAtBottom) scrollToLatest();
   }
 
   function setAttachment(upload) {
@@ -403,6 +409,13 @@
     if (event.pointerType === "mouse" && event.button === 0 && document.activeElement !== input) {
       input.focus({ preventScroll: true });
     }
+  });
+  input.addEventListener("focus", () => {
+    if (!historyAtBottom()) return;
+    scrollToLatest();
+    requestAnimationFrame(() => {
+      if (document.activeElement === input && historyAtBottom()) scrollToLatest();
+    });
   });
   input.addEventListener("input", resizeComposer);
   form.addEventListener("submit", async (event) => {
