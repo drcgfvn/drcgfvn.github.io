@@ -581,8 +581,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
   }
   #mobile-categories.wc-category-row #mobile-category .icon {
     position: absolute;
-    inset-block-start: 50%;
-    inset-inline-end: 3px;
+    17px;
     translate: 0 -50%;
     width: 11px;
     height: 11px;
@@ -595,7 +594,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
     font-size: 12px;
   }
   #mobile-categories.wc-category-row #mobile-category .icon {
-    inset-inline-end: 1px;
+14px;
     width: 7px;
     height: 7px;
   }
