@@ -549,3 +549,13 @@ body[data-view="3d"] #drcgf-web-chat > #drcgf-chat-launch {
     padding-inline: 6px;
   }
 }
+
+#drcgf-web-chat .wc-online {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-start: 3px;
+  border-radius: 50%;
+  background: #22a06b;
+  vertical-align: 1px;
+}
