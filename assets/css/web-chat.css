@@ -421,7 +421,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 #drcgf-web-chat .wc-photo {
   display: block;
   padding: 0;
-  border: 0;
+  border: 1px solid #dce2e9;
   border-radius: 12px;
   background: transparent;
   box-shadow: none;
@@ -430,7 +430,7 @@ body:has(#drcgf-web-chat:not([hidden])) #top-link.back-to-top {
 }
 #drcgf-web-chat .wc-photo + .wc-photo,
 #drcgf-web-chat .wc-bubble > div + .wc-photo { margin-top: 6px; }
-#drcgf-web-chat .wc-photo img { margin: 0; border-radius: 12px; }
+#drcgf-web-chat .wc-photo img { margin: 0; border-radius: 11px; }
 #drcgf-web-chat .wc-image-viewer {
   position: fixed;
   inset: 0;
