@@ -512,12 +512,12 @@
 })();
 
 // Shared view navigation for the existing company website.
-(function(){if(document.querySelector('script[src*="/view-switch.js"]'))return;var s=document.createElement("script");s.src="/assets/js/view-switch.js?v=12";s.defer=true;document.head.appendChild(s);})();
+(function(){if(document.querySelector('script[src*="/view-switch.js"]'))return;var s=document.createElement("script");s.src="/assets/js/view-switch.js?v=13";s.defer=true;document.head.appendChild(s);})();
 
 (function () {
   if (document.querySelector('script[src*="/assets/js/web-chat.js"]')) return;
   var script = document.createElement("script");
-  script.src = "/assets/js/web-chat.js?v=32";
+  script.src = "/assets/js/web-chat.js?v=34";
   script.defer = true;
   document.head.appendChild(script);
 })();

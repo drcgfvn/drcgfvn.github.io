@@ -12,7 +12,7 @@
     var nav = document.createElement("nav");
     nav.id = "drcgf-view-switch"; nav.className = "drcgf-view-switch" + (is3D ? " is-showroom" : "");
     nav.setAttribute("aria-label", "Chuyển giao diện website");
-    nav.innerHTML = '<a data-site-view="2d" title="Website 2D">2D</a><a data-site-view="3d" title="Không gian 3D">3D</a>';
+    nav.innerHTML = '<a data-site-view="2d" title="Website 2D">2D</a><a data-site-view="3d" title="Website 3D">Website 3D</a>';
     function update() {
       var path;
       if (is3D) path = window.DRCGFWindows ? window.DRCGFWindows.currentPage() : new URLSearchParams(location.search).get("page");
