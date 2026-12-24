@@ -348,6 +348,7 @@
     const context = canvas.getContext("2d", { alpha: false });
     context.fillStyle = "#fff";
     context.fillRect(0, 0, canvas.width, canvas.height);
+    context.imageSmoothingQuality = "high";
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
     return canvas.toDataURL("image/jpeg", quality);
   }
@@ -366,7 +367,9 @@
       bitmap = await createImageBitmap(file);
       let data = encodePhoto(bitmap, 1600, .79);
       if (data.length > 860000) data = encodePhoto(bitmap, 1200, .69);
-      const small = encodePhoto(bitmap, 240, .68);
+      let small = encodePhoto(bitmap, 440, .83);
+      if (small.length > 75000) small = encodePhoto(bitmap, 360, .76);
+      if (small.length > 75000) small = encodePhoto(bitmap, 240, .68);
       if (data.length > 860000 || small.length > 75000) throw new Error();
       setAttachment({ data, preview: small });
       if (!panel.hidden) input.focus({ preventScroll: true });
