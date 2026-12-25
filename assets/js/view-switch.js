@@ -17,9 +17,9 @@
       var path;
       if (is3D) path = window.DRCGFWindows ? window.DRCGFWindows.currentPage() : new URLSearchParams(location.search).get("page");
       else path = /^\/2d(?:\/(?:index\.html)?)?$/.test(location.pathname) ? null : location.pathname + location.search + location.hash;
-      if (path === "/" || path === "/index.html") path = null;
-      nav.querySelector('[data-site-view="2d"]').href = path || "/2d/";
-      nav.querySelector('[data-site-view="3d"]').href = path ? "/3d" + path.replace(/\/index\.html(?=[?#]|$)/,"/") : "/";
+      if (path && /^\/(?:index\.html)?(?=[?#]|$)/.test(path)) path = null;
+      nav.querySelector('[data-site-view="2d"]').href = path || "/";
+      nav.querySelector('[data-site-view="3d"]').href = path ? "/3D" + path.replace(/\/index\.html(?=[?#]|$)/,"/") : "/3D/";
       nav.querySelector('[data-site-view="' + (is3D ? "3d" : "2d") + '"]').setAttribute("aria-current", "page");
     }
     nav.addEventListener("click", function (event) {

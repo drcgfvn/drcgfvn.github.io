@@ -429,5 +429,94 @@
     ],
     "usage": "Sử dụng theo hướng dẫn trên nhãn sản phẩm.",
     "notification": "349932/26/CBMP-QLD"
+  },
+  {
+    "slug": "dr-cgf-b5-ampoule-60ml",
+    "name": "DR.CGF B5 AMPOULE",
+    "vn": "Tinh chất B5 60 ml",
+    "price": "865.000 VNĐ",
+    "size": "60 ml",
+    "image": "dr-cgf-b5-ampoule-60ml.png",
+    "group": "Dưỡng ẩm và bảo vệ hàng rào da",
+    "skin": "Da khô, thiếu ẩm. Da có dấu hiệu lão hóa. Da thường, da hỗn hợp.",
+    "benefits": [
+      "Serum dưỡng da giúp dưỡng ẩm và chống nhăn da, hỗ trợ cải thiện tình trạng khô ráp, cho da luôn mềm mại, mịn màng."
+    ],
+    "ingredients": [
+      "PANTHENOL (VITAMIN B5)",
+      "GLYCERIN",
+      "HYALURONIC ACID COMPLEX",
+      "PEPTIDE COMPLEX",
+      "ALLANTOIN",
+      "CENTELLA ASIATICA CALLUS EXTRACELLULAR VESICLES"
+    ],
+    "usage": "Sau khi rửa mặt và sử dụng nước cân bằng da, lấy 2–3 giọt serum thoa đều lên mặt, vỗ nhẹ để thẩm thấu. Sử dụng sáng và tối."
+  },
+  {
+    "slug": "dr-cgf-pdrn-glow-mist",
+    "name": "DR.CGF PDRN GLOW MIST",
+    "vn": "Xịt khoáng PDRN",
+    "price": "690.000 VNĐ",
+    "size": "150 ml",
+    "image": "dr-cgf-pdrn-glow-mist.png",
+    "group": "Dưỡng ẩm và bảo vệ hàng rào da",
+    "skin": "Da khô, thiếu ẩm. Da thường, da hỗn hợp. Da cần bổ sung độ ẩm.",
+    "benefits": [
+      "Xịt khoáng giúp bổ sung độ ẩm, làm mềm da, hạn chế cảm giác khô căng, cho làn da luôn ẩm mượt và mịn màng."
+    ],
+    "ingredients": [
+      "SODIUM DNA (PDRN)",
+      "NIACINAMIDE",
+      "GLUTATHIONE",
+      "PANTHENOL (VITAMIN B5)",
+      "GLYCERIN",
+      "PEPTIDE COMPLEX"
+    ],
+    "usage": "Lắc nhẹ trước khi dùng. Giữ chai cách mặt khoảng 15–20 cm, nhắm mắt và xịt đều lên da. Vỗ nhẹ để dưỡng chất thẩm thấu. Sử dụng khi cần bổ sung độ ẩm."
+  },
+  {
+    "slug": "dr-cgf-pink-tone-up-cream",
+    "name": "DR.CGF PINK TONE UP CREAM",
+    "vn": "Kem nâng tông trắng hồng",
+    "price": "798.000 VNĐ",
+    "size": "150 ml",
+    "image": "dr-cgf-pink-tone-up-cream.png",
+    "group": "Dưỡng nâng tone - trẻ hóa",
+    "skin": "Da xỉn màu, thiếu sức sống. Da không đều màu. Da thường, da khô, da hỗn hợp.",
+    "benefits": [
+      "Kem dưỡng giúp dưỡng ẩm, hỗ trợ làm trắng da, mang lại làn da mềm mịn, tươi sáng và rạng rỡ."
+    ],
+    "ingredients": [
+      "GLUTATHIONE",
+      "ARBUTIN",
+      "NIACINAMIDE",
+      "GLYCERIN",
+      "HYALURONIC ACID COMPLEX",
+      "HYDROLYZED COLLAGEN"
+    ],
+    "usage": "Sau khi làm sạch da và thực hiện các bước dưỡng cơ bản, lấy một lượng kem vừa đủ thoa đều lên mặt và cổ. Massage nhẹ nhàng cho kem tán đều. Sử dụng sáng và tối."
+  },
+  {
+    "slug": "dr-cgf-brightening-exfoliating-gel",
+    "name": "DR.CGF BRIGHTENING EXFOLIATING GEL",
+    "vn": "Gel tẩy da chết",
+    "price": "356.000 VNĐ",
+    "size": "150 ml",
+    "image": "dr-cgf-brightening-exfoliating-gel.png",
+    "group": "Làm sạch da",
+    "skin": "Da thường. Da dầu, da hỗn hợp. Da có tình trạng tích tụ tế bào chết.",
+    "benefits": [
+      "Gel tẩy tế bào chết giúp làm sạch lớp tế bào chết trên bề mặt da, mang lại làn da sạch thoáng, mềm mại và mịn màng."
+    ],
+    "ingredients": [
+      "ORYZA SATIVA (RICE) BRAN EXTRACT",
+      "JUGLANS REGIA (WALNUT) SHELL POWDER",
+      "ALOE BARBADENSIS LEAF EXTRACT",
+      "GLYCERIN",
+      "SODIUM HYALURONATE",
+      "CENTELLA ASIATICA EXTRACT",
+      "CAMELLIA SINENSIS LEAF EXTRACT"
+    ],
+    "usage": "Làm sạch và lau khô da. Lấy lượng gel vừa đủ thoa đều lên mặt, tránh vùng mắt và miệng. Massage nhẹ nhàng, sau đó rửa sạch bằng nước ấm. Sử dụng 1–2 lần/tuần."
   }
 ]

@@ -13,7 +13,7 @@
     } catch (error) { return null; }
   }
   function route(url) { return url.pathname + url.search + url.hash; }
-  function showroomURL(page){return "/3d"+page;}
+  function showroomURL(page){return "/3D"+page;}
   var catalogShell=document.getElementById("catalog");
   var dialog = document.createElement("div"); dialog.id = "site-window";dialog.hidden=true;dialog.setAttribute("role","region");
   dialog.setAttribute("aria-labelledby", "site-window-title");
@@ -30,14 +30,14 @@
     document.body.classList.remove("site-window-open"); document.title = homeTitle; announce();
     if (opener && opener.isConnected) opener.focus({preventScroll:true});
   }
-  function close() { if (dialog.hidden) return; history.pushState({drcgfPage:null,depth:0}, "", "/"); hide(); }
+  function close() { if (dialog.hidden) return; history.pushState({drcgfPage:null,depth:0}, "", "/3D/"); hide(); }
   function updateHeader(url) {
     back.disabled = !history.state || !history.state.depth;
   }
   function loading() { status.hidden = false; status.innerHTML = '<span class="sw-spinner" aria-hidden="true"></span><span>Đang mở nội dung…</span>'; }
   function fail(message) {
     status.hidden = false; status.textContent = message;
-    var a = document.createElement("a"); a.href = current || "/2d/"; a.textContent = "Mở bằng giao diện 2D"; a.className = "sw-fallback";
+    var a = document.createElement("a"); a.href = current || "/"; a.textContent = "Mở bằng giao diện 2D"; a.className = "sw-fallback";
     a.addEventListener("click", function () { try { localStorage.setItem("drcgf.preferredView", "2d"); } catch (error) {} }); status.appendChild(a);
   }
   function bindFrame(activeFrame, token) {
@@ -167,11 +167,11 @@
     if(open(url.href,true))event.preventDefault();
   });
   function sync() {
-    var clean=location.pathname.indexOf("/3d/")===0;
+    var clean=/^\/3d\//i.test(location.pathname);
     var page=clean ? location.pathname.slice(3)+location.search+location.hash : new URLSearchParams(location.search).get("page");
     var url=page && pageURL(page);
     if(url){
-      if(!clean || location.pathname!=="/3d"+url.pathname)history.replaceState(history.state,"",showroomURL(route(url)));
+      if(!clean || location.pathname!=="/3D"+url.pathname)history.replaceState(history.state,"",showroomURL(route(url)));
       open(route(url),false);
     }else hide();
   }
