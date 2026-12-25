@@ -160,9 +160,10 @@ function showStripTooltip(button) {
   stripTooltip.hidden = false;
   button.setAttribute('aria-describedby',stripTooltip.id);
   const box = button.getBoundingClientRect();
+  const pageScale = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
   const width = stripTooltip.offsetWidth;
-  stripTooltip.style.left = Math.max(10,Math.min(innerWidth-width-10,box.left+box.width/2-width/2))+'px';
-  stripTooltip.style.top = Math.max(10,box.top-stripTooltip.offsetHeight-10)+'px';
+  stripTooltip.style.left = Math.max(10,Math.min(innerWidth/pageScale-width-10,(box.left+box.width/2)/pageScale-width/2))+'px';
+  stripTooltip.style.top = Math.max(10,box.top/pageScale-stripTooltip.offsetHeight-10)+'px';
 }
 productStrip.addEventListener('pointerover',event => {
   if (event.pointerType === 'touch') return;
@@ -1131,7 +1132,7 @@ function buildRoom() {
       const framingBottom = parseFloat(renderStyle.getPropertyValue('--desktop-frame-bottom')) || 0;
       framingHeight = Math.max(1,height-framingTop-framingBottom);
     }
-    viewportBounds = {top:bounds.top+framingTop,height:framingHeight};
+    viewportBounds = {top:bounds.top/(parseFloat(getComputedStyle(document.documentElement).zoom)||1)+framingTop,height:framingHeight};
     canvasProjectionScale = framingHeight/height;
     canvasProjectionShift = (2*framingTop+framingHeight)/height-1;
     camera.aspect = width/framingHeight;
@@ -1267,7 +1268,7 @@ function buildRoom() {
     displayedZoom = T.MathUtils.lerp(startZoom,targetZoom,progress);
     camera.updateProjectionMatrix();
     const remaining = 1-progress;
-    const lensScale = displayedZoom * (1+(entryProjectionScale-1)*remaining);
+    const lensScale = displayedZoom * (mobile.matches ? 1 : .9) * (1+(entryProjectionScale-1)*remaining);
     camera.projectionMatrix.elements[0]*=lensScale;
     camera.projectionMatrix.elements[5]*=lensScale*canvasProjectionScale;
     camera.projectionMatrix.elements[9]=(aim.y-camera.position.y)*camera.projectionMatrix.elements[5]/aimDepth+entryProjectionShift*remaining*canvasProjectionScale+canvasProjectionShift;
@@ -1321,9 +1322,10 @@ function buildRoom() {
         tableTooltip.textContent = products[index].name;
         tableTooltip.hidden = false;
         const bounds = canvas.getBoundingClientRect();
-        const center = bounds.left+(projected.x*.5+.5)*bounds.width;
-        const top = bounds.top+(1-projected.y)*.5*bounds.height;
-        tableTooltip.style.left = Math.max(10,Math.min(innerWidth-tableTooltip.offsetWidth-10,center-tableTooltip.offsetWidth/2))+'px';
+        const pageScale = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+        const center = (bounds.left+(projected.x*.5+.5)*bounds.width)/pageScale;
+        const top = (bounds.top+(1-projected.y)*.5*bounds.height)/pageScale;
+        tableTooltip.style.left = Math.max(10,Math.min(innerWidth/pageScale-tableTooltip.offsetWidth-10,center-tableTooltip.offsetWidth/2))+'px';
         tableTooltip.style.top = Math.max(10,top-tableTooltip.offsetHeight-10)+'px';
       }
     });

@@ -978,3 +978,10 @@ html::-webkit-scrollbar, body::-webkit-scrollbar { width:0; height:0; display:no
 
 /* A slightly lighter showroom heading on desktop. */
 @media(min-width:901px){#intro h1{font-weight:600}}
+
+/* Desktop showroom uses a compact 90% interface while filling the viewport. */
+@media(min-width:901px){
+ html:has(body[data-view="3d"]){zoom:.9;width:calc(100% / .9)}
+ body[data-view="3d"]{--stage:calc(100dvh / .9)}
+ body[data-view="3d"] #experience{height:var(--stage)}
+}

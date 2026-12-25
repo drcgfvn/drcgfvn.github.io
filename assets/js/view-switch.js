@@ -7,12 +7,12 @@
       var link = document.createElement("link"); link.rel = "stylesheet"; link.href = "/assets/css/view-switch.css?v=7"; document.head.appendChild(link);
     }
     if (!document.getElementById("drcgf-site-tooltip")) {
-      var tooltipScript = document.createElement("script"); tooltipScript.src = "/assets/js/site-tooltips.js?v=4"; document.head.appendChild(tooltipScript);
+      var tooltipScript = document.createElement("script"); tooltipScript.src = "/assets/js/site-tooltips.js?v=5"; document.head.appendChild(tooltipScript);
     }
     var nav = document.createElement("nav");
     nav.id = "drcgf-view-switch"; nav.className = "drcgf-view-switch" + (is3D ? " is-showroom" : "");
     nav.setAttribute("aria-label", "Chuyển giao diện website");
-    nav.innerHTML = '<a data-site-view="2d" title="Website 2D">2D</a><a data-site-view="3d" title="Giao diện 3D">Giao diện 3D</a>';
+    nav.innerHTML = '<a data-site-view="2d" title="Website 2D">2D</a><a data-site-view="3d" title="Xem sản phẩm ở chế độ trải nghiệm không gian 3D">Giao diện 3D</a>';
     function update() {
       var path;
       if (is3D) path = window.DRCGFWindows ? window.DRCGFWindows.currentPage() : new URLSearchParams(location.search).get("page");

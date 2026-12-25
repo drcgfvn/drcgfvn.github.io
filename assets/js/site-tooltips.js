@@ -17,14 +17,15 @@
   }
   function position() {
     if (!active || tip.hidden) return;
-    var r = active.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    var bounds = active.getBoundingClientRect(), scale = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    var r = {left:bounds.left/scale,top:bounds.top/scale,bottom:bounds.bottom/scale,width:bounds.width/scale}, w = tip.offsetWidth, h = tip.offsetHeight;
     var anchored = !!active.closest("#drcgf-view-switch, #table-controls, #top-link.back-to-top");
     var fixed = anchored || keyboard || !point;
-    var x = fixed ? r.left + r.width / 2 : point.x;
-    var y = anchored ? r.top - h - 10 : fixed ? r.bottom + 10 : point.y + 19;
+    var x = fixed ? r.left + r.width / 2 : point.x/scale;
+    var y = anchored ? r.top - h - 10 : fixed ? r.bottom + 10 : point.y/scale + 19;
     if (anchored && y < 10) y = r.bottom + 10;
-    if (y + h > window.innerHeight - 10) y = (fixed ? r.top : point.y) - h - 12;
-    tip.style.left = Math.max(10, Math.min(x - w / 2, window.innerWidth - w - 10)) + "px";
+    if (y + h > window.innerHeight/scale - 10) y = (fixed ? r.top : point.y/scale) - h - 12;
+    tip.style.left = Math.max(10, Math.min(x - w / 2, window.innerWidth/scale - w - 10)) + "px";
     tip.style.top = Math.max(10, y) + "px";
   }
   function target(node) {

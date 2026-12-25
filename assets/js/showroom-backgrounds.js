@@ -21,7 +21,8 @@
       root.style.removeProperty('--showroom-background-position');
       return;
     }
-    var width=window.innerWidth, height=window.innerHeight, aspect=1672/941;
+    var scale=parseFloat(getComputedStyle(document.documentElement).zoom)||1;
+    var width=window.innerWidth/scale, height=window.innerHeight/scale, aspect=1672/941;
     var originalHeight=Math.max(height,width/aspect);
     var horizon=(height-originalHeight)/2+(420/941)*originalHeight;
     var imageHeight=Math.max(height,width/aspect,horizon/chosen.horizon,(height-horizon)/(1-chosen.horizon));
@@ -79,7 +80,7 @@
       });
       grid.appendChild(button);
     });
-    function position(){var rect=nav.getBoundingClientRect();picker.style.bottom=Math.max(12,window.innerHeight-rect.top+10)+'px';picker.style.left=Math.max(10,Math.min(rect.left,window.innerWidth-picker.offsetWidth-10))+'px';}
+    function position(){var rect=nav.getBoundingClientRect(),scale=parseFloat(getComputedStyle(document.documentElement).zoom)||1;picker.style.bottom=Math.max(12,(window.innerHeight-rect.top)/scale+10)+'px';picker.style.left=Math.max(10,Math.min(rect.left/scale,window.innerWidth/scale-picker.offsetWidth-10))+'px';}
     function close(restore){picker.hidden=true;toggle.setAttribute('aria-expanded','false');if(restore)toggle.focus();}
     toggle.addEventListener('click',function(){if(!picker.hidden){close(false);return;}picker.hidden=false;toggle.setAttribute('aria-expanded','true');position();grid.querySelector('[aria-pressed="true"]').focus({preventScroll:true});});
     picker.querySelector('.background-picker-close').addEventListener('click',function(){close(true);});
