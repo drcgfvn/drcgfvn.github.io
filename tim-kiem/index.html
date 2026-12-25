@@ -1537,7 +1537,7 @@
         '<div class="drcgf-result-card__body"><span class="drcgf-result-card__group">' + escapeHtml(product.group) + '</span>' +
         '<h2>' + escapeHtml(product.name) + '</h2>' +
         '<p class="drcgf-result-card__vn">' + escapeHtml(product.vn) + '</p>' +
-        '<p>' + escapeHtml(product.size) + '</p><p class="drcgf-result-card__price">' + escapeHtml(product.price) + '</p></div></a></article>';
+        '<p class="drcgf-result-card__size">Quy cách: ' + escapeHtml(product.size) + '</p><p class="drcgf-result-card__price">' + escapeHtml(product.price) + '</p></div></a></article>';
     }).join("");
   }
   fetch("../assets/js/product-data.json?v=20261104-detox", {cache: "no-store"})

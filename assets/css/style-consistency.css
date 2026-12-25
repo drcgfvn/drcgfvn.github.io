@@ -538,3 +538,6 @@ html:not([data-site-window]) body.drcgf-search-page #wrapper #main{padding-top:3
 
 /* 2D text is 90% of its original size; embedded 3D page content keeps its own scale. */
 html:not([data-site-window]):not(:has(body[data-view="3d"])){--drcgf-2d-font-scale:.9;font-size:90%!important}
+
+/* Product prices end with the card padding, without an extra paragraph margin. */
+html:not([data-site-window]) body #main :is(.catalogue-card__price,.drcgf-result-card__price){margin-bottom:0!important}
