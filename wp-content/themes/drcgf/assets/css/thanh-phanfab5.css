@@ -22,7 +22,7 @@
   box-shadow: unset;
 }
 .product_by_attr .product-small.box .box-text .woocommerce-loop-product__title {
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 144.444%;
@@ -48,7 +48,7 @@
 }
 .box-headline .custom-headline {
   background: var(--primary-2, #2f2f2f);
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 144.444%;

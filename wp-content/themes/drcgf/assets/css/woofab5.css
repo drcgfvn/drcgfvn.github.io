@@ -13,7 +13,7 @@ html .category-page-row {
   display: none;
 }
 .mfp-content .sidebar-inner#shop-sidebar {
-  font-size: 14px;
+  font-size: calc((14px) * var(--drcgf-2d-font-scale, 1));
 }
 /* Woocommerce Toolbox */
 .uni-toolbox {
@@ -22,7 +22,7 @@ html .category-page-row {
   align-items: flex-end;
   column-gap: 15px;
   margin-bottom: 1.5em;
-  font-size: 14px;
+  font-size: calc((14px) * var(--drcgf-2d-font-scale, 1));
 }
 .uni-toolbox .view-mode-switcher a {
   color: #163f6b;
@@ -88,14 +88,14 @@ html .category-page-row {
 }
 html span.amount {
   color: #164575;
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 144.44%;
 }
 .price del span.amount {
   color: #5c5858;
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   margin-right: 0;
   margin-left: 1em;
 }
@@ -154,7 +154,7 @@ html span.amount {
   position: unset;
 }
 .product-small.box .box-text-products .woocommerce-loop-product__title {
-  font-size: 14px;
+  font-size: calc((14px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 400;
   line-height: 157.143%;
@@ -214,7 +214,7 @@ html span.amount {
   border-radius: 4px;
   background: var(--primary-2, #184e82);
   box-shadow: 0px 1px 5px 0px rgba(15, 66, 117, 0.25);
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 150%;
@@ -235,7 +235,7 @@ html span.amount {
 }
 /* Product Info */
 .product-info .product-title.product_title.entry-title {
-  font-size: 32px;
+  font-size: calc((32px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 40px;
@@ -254,18 +254,18 @@ html span.amount {
   align-items: baseline;
 }
 .product-info .price span.amount {
-  font-size: 32px;
+  font-size: calc((32px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 125%;
   color: #164575;
 }
 .product-info .price del span.amount {
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   color: #5c5858;
 }
 .product-info .price .text_price {
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   margin-right: 5px;
 }
 .product-info .product-short-description {
@@ -342,7 +342,7 @@ html span.amount {
 span.uni-label--count {
   margin-left: 8px;
   padding: 4px 8px;
-  font-size: 12px;
+  font-size: calc((12px) * var(--drcgf-2d-font-scale, 1));
   color: #fff;
   border-radius: 5px;
   min-width: 30px;
@@ -448,7 +448,7 @@ html .comment-form-rating .stars {
 }
 .box-form-vote .rate .fa-star {
   margin-bottom: 10px;
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   cursor: pointer;
 }
 .box-form-vote .fa-star {
@@ -459,7 +459,7 @@ html .comment-form-rating .stars {
 }
 .box-form-vote .rate span {
   width: 100%;
-  font-size: 10px;
+  font-size: calc((10px) * var(--drcgf-2d-font-scale, 1));
   font-weight: 300;
   text-align: center;
   color: #707070;
@@ -509,7 +509,7 @@ html .comment-form-rating .stars {
   position: absolute;
   top: 10px;
   right: 15px;
-  font-size: 30px;
+  font-size: calc((30px) * var(--drcgf-2d-font-scale, 1));
   min-height: unset;
   line-height: 1;
   padding: 0;
@@ -851,7 +851,7 @@ html a.icon-remove {
 .product-section .section-title-container .section-title-center {
   margin-bottom: 0;
   background: var(--primary-2, #184e82);
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 1.4444;
@@ -875,7 +875,7 @@ html a.icon-remove {
   margin-top: 10px;
 }
 #shop-sidebar .widget-title {
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 144.44%;

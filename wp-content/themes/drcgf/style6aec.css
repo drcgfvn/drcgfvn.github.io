@@ -30,7 +30,7 @@ Text Domain: shtheme
 }
 body {
   font-family: "Segoe", sans-serif;
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   line-height: 150%;
 }
 .uppercase,
@@ -88,19 +88,19 @@ select,
 }
 .single-page h2,
 .page-inner h2 {
-  font-size: 24px;
+  font-size: calc((24px) * var(--drcgf-2d-font-scale, 1));
 }
 .single-page h3,
 .page-inner h3 {
-  font-size: 22px;
+  font-size: calc((22px) * var(--drcgf-2d-font-scale, 1));
 }
 .single-page h4,
 .page-inner h4 {
-  font-size: 20px;
+  font-size: calc((20px) * var(--drcgf-2d-font-scale, 1));
 }
 .single-page h5,
 .page-inner h5 {
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
 }
 .text h1,
 .text h2,
@@ -161,7 +161,7 @@ select,
   color: inherit;
 }
 .header-bottom .nav > li > a {
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 150%;
@@ -170,7 +170,7 @@ select,
   color: #44698e;
 }
 .header-bottom .nav .sub-menu > li > a {
-  font-size: 15px;
+  font-size: calc((15px) * var(--drcgf-2d-font-scale, 1));
 }
 .header-top .nav-uppercase > li > a {
   text-transform: none;
@@ -330,7 +330,7 @@ select,
 --------------------------------------------------------------*/
 .post-sidebar .widget-title {
   display: block;
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 1.4444;
@@ -350,7 +350,7 @@ select,
   border: 0;
 }
 .flatsome_recent_posts .recent-blog-posts a {
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
 }
 .flatsome_recent_posts .recent-blog-posts {
   padding: 16px 0;
@@ -422,7 +422,7 @@ select,
 .widget_information ul li {
   padding: 6px 0 6px 22px;
   position: relative;
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
 }
 .widget_information ul li + li {
   border-top: none;
@@ -596,7 +596,7 @@ select,
   border: none;
 }
 .uni_custom_menu ul.menu li a {
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
 }
 /* UX Shortcode */
 .ux-menu-link__link {
@@ -607,7 +607,7 @@ select,
 }
 /* Category */
 .box-blog-post .post-title {
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 26px;
@@ -628,7 +628,7 @@ select,
   display: none;
 }
 .box-blog-post .from_the_blog_excerpt {
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 400;
   line-height: 1.44444444;
@@ -660,7 +660,7 @@ ul.links li {
 .related-post .related-title,
 .entry-header h1.entry-title {
   color: var(--primary-1, #164575);
-  font-size: 32px;
+  font-size: calc((32px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 1.25;
@@ -729,7 +729,7 @@ ul.links li {
 }
 .footer-wrapper .widget-title {
   color: var(--primary-6, #fff);
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 150%;
@@ -754,7 +754,7 @@ ul.links li {
 }
 .footer-wrapper p {
   margin-bottom: 16px;
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   line-height: 150%;
 }
 .absolute-footer {
@@ -762,7 +762,7 @@ ul.links li {
   box-shadow: 0px -4px 15px 0px #153e68;
   z-index: 1;
   position: relative;
-  font-size: 14px;
+  font-size: calc((14px) * var(--drcgf-2d-font-scale, 1));
   color: #fff !important;
 }
 @media (min-width: 885px) {
@@ -824,7 +824,7 @@ ul.links li {
 }
 #dark-breadcrumbs .rank-math-breadcrumb a,
 #dark-breadcrumbs .rank-math-breadcrumb span {
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 400;
   line-height: 24px;
@@ -834,7 +834,7 @@ ul.links li {
 }
 #dark-breadcrumbs h1 {
   margin-bottom: 0;
-  font-size: 24px;
+  font-size: calc((24px) * var(--drcgf-2d-font-scale, 1));
 }
 #dark-breadcrumbs .rank-math-breadcrumb .separator {
   margin: 0 7px;
@@ -846,7 +846,7 @@ ul.links li {
   content: "\f105";
   font-family: "Font Awesome 6 Pro";
   display: inline-block;
-  font-size: 14px;
+  font-size: calc((14px) * var(--drcgf-2d-font-scale, 1));
 }
 .section-title-container {
   margin-bottom: 24px;
@@ -855,7 +855,7 @@ ul.links li {
   margin-bottom: 16px;
 }
 .section-title-container h2.section-title {
-  font-size: 24px;
+  font-size: calc((24px) * var(--drcgf-2d-font-scale, 1));
 }
 .section-title-container h2.section-title-normal {
   border-bottom: 0;
@@ -886,7 +886,7 @@ ul.links li {
 }
 /* .custom-text .custom-headline {
     color: var(--primary-1, #164575);
-    font-size: 32px;
+    font-size: calc((32px) * var(--drcgf-2d-font-scale, 1));
     font-style: normal;
     font-weight: 700;
     line-height: 125%;
@@ -902,7 +902,7 @@ ul.links li {
 .tpnb .box .box-text h4 {
   margin: 0;
   color: var(--primary-6, #fff);
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 150%;
@@ -930,20 +930,20 @@ ul.links li {
   box-shadow: 0px 7px 19px 0px rgba(15, 66, 117, 0.15);
 }
 .feedback .icon-box .icon-box-text {
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 400;
   line-height: 150%;
 }
 .feedback .icon-box h3 {
   font-weight: inherit;
-  font-size: 16px;
+  font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   line-height: 150%;
 }
 .feedback .icon-box h3 strong {
   font-weight: bold;
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
 }
 .form-dk .wpcf7-form-control {
   margin: 0;
@@ -988,23 +988,23 @@ ul.links li {
 @media only screen and (max-width: 849.98px) {
   .related-post .related-title,
   .entry-header h1.entry-title {
-    font-size: 24px;
+    font-size: calc((24px) * var(--drcgf-2d-font-scale, 1));
   }
   .single-page h2,
   .page-inner h2 {
-    font-size: 20px;
+    font-size: calc((20px) * var(--drcgf-2d-font-scale, 1));
   }
   .single-page h3,
   .page-inner h3 {
-    font-size: 18px;
+    font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   }
   .single-page h4,
   .page-inner h4 {
-    font-size: 16px;
+    font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   }
   .single-page h5,
   .page-inner h5 {
-    font-size: 14px;
+    font-size: calc((14px) * var(--drcgf-2d-font-scale, 1));
   }
   .skb {
     padding-bottom: 10px !important;
@@ -1043,7 +1043,7 @@ ul.links li {
 
 @media only screen and (min-width: 700px) {
   .section-title-container h2.section-title {
-    font-size: 28px;
+    font-size: calc((28px) * var(--drcgf-2d-font-scale, 1));
   }
 }
 
@@ -1120,12 +1120,12 @@ ul.links li {
 
 @media only screen and (min-width: 1200px) {
   body {
-    font-size: 18px;
+    font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   }
   .header-bottom .nav > li {
     margin: 0 45px;
   }
   .section-title-container h2.section-title {
-    font-size: 32px;
+    font-size: calc((32px) * var(--drcgf-2d-font-scale, 1));
   }
 }

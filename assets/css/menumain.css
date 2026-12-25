@@ -278,7 +278,7 @@
     border-radius: 50%;
     background: #eef3f9;
     color: #163b6c;
-    font: 300 34px/38px Arial, sans-serif;
+    font: 300 calc(34px * var(--drcgf-2d-font-scale, 1))/38px Arial, sans-serif;
     box-shadow: none;
     cursor: pointer;
   }
@@ -424,7 +424,7 @@
     border-radius: 7px 0 0 7px !important;
     background: #fff !important;
     color: #16263a !important;
-    font-size: 16px !important;
+    font-size: calc((16px) * var(--drcgf-2d-font-scale, 1)) !important;
   }
 
   #search-lightbox .ux-search-submit {
@@ -788,7 +788,7 @@
     border: 0 !important;
     border-radius: 7px !important;
     color: #26384c !important;
-    font-size: 14px !important;
+    font-size: calc((14px) * var(--drcgf-2d-font-scale, 1)) !important;
     font-weight: 500 !important;
     line-height: 1.38 !important;
     white-space: normal !important;
@@ -1239,7 +1239,7 @@
     display: block !important;
     padding: 11px 14px !important;
     color: #24364b !important;
-    font-size: 14px !important;
+    font-size: calc((14px) * var(--drcgf-2d-font-scale, 1)) !important;
     font-weight: 600 !important;
     line-height: 1.35 !important;
     white-space: nowrap !important;

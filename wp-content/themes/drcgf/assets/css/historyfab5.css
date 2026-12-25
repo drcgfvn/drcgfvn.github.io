@@ -8,7 +8,7 @@
 }
 .box-text-custom h2 {
   color: var(--blue-main, #0956a4);
-  font-size: 25px;
+  font-size: calc((25px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 850;
   line-height: 150%; /* 45px */
@@ -91,7 +91,7 @@
   background: var(--primary-3, #585858);
   color: var(--primary-6, #fff);
   text-align: center;
-  font-size: 32px;
+  font-size: calc((32px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 700;
   line-height: 125%;
@@ -130,7 +130,7 @@
   left: -30px;
 }
 .timeline-body {
-  font-size: 18px;
+  font-size: calc((18px) * var(--drcgf-2d-font-scale, 1));
   font-style: normal;
   font-weight: 400;
   line-height: 144.44%;
@@ -171,19 +171,19 @@
 --------------------------------------------------------------*/
 @media only screen and (max-width: 1199.98px) {
   .timeline-date {
-    font-size: 28px;
+    font-size: calc((28px) * var(--drcgf-2d-font-scale, 1));
     padding: 10px;
   }
   .timeline > li > .timeline-badge {
     top: 5px;
   }
   .timeline-body {
-    font-size: 17px;
+    font-size: calc((17px) * var(--drcgf-2d-font-scale, 1));
   }
 }
 @media only screen and (max-width: 849.98px) {
   .timeline-body {
-    font-size: 16px;
+    font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   }
   #timeline {
     margin-top: 0;
@@ -239,11 +239,11 @@
     padding-right: 25px;
   }
   .timeline-date {
-    font-size: 24px;
+    font-size: calc((24px) * var(--drcgf-2d-font-scale, 1));
     padding: 10px;
   }
   .timeline-body {
-    font-size: 15px;
+    font-size: calc((15px) * var(--drcgf-2d-font-scale, 1));
     min-height: auto;
   }
   .timeline > li > .timeline-badge a i {
@@ -283,7 +283,7 @@
 }
 @media only screen and (min-width: 700px) {
   .box-text-custom {
-    font-size: 16px;
+    font-size: calc((16px) * var(--drcgf-2d-font-scale, 1));
   }
   .timeline > li:first-child {
     margin-top: 0;
@@ -304,7 +304,7 @@
 }
 @media only screen and (min-width: 850px) {
   .box-text-custom h2 {
-    font-size: 27px;
+    font-size: calc((27px) * var(--drcgf-2d-font-scale, 1));
     margin-bottom: 20px;
   }
   #timeline {
@@ -315,6 +315,6 @@
 }
 @media only screen and (min-width: 1200px) {
   .box-text-custom h2 {
-    font-size: 30px;
+    font-size: calc((30px) * var(--drcgf-2d-font-scale, 1));
   }
 }
