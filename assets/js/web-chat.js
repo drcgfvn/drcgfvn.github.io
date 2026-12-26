@@ -3,7 +3,7 @@
   if (document.querySelector("#drcgf-web-chat")) return;
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = "/assets/css/web-chat.css?v=58";
+  style.href = "/assets/css/web-chat.css?v=59";
   const styleReady = new Promise((resolve, reject) => {
     style.addEventListener("load", resolve, { once: true });
     style.addEventListener("error", reject, { once: true });
@@ -16,6 +16,7 @@
     '<header><div><img class="wc-brand" src="/favicon.png" width="38" height="38" alt="DR.CGF"><span><strong id="wc-title">Chuyên gia DR.CGF <span class="wc-online" aria-label="Đang trực tuyến"></span></strong><small>Tư vấn sản phẩm, chăm sóc da, đặt hàng</small></span></div>' +
     '<button class="wc-hide" type="button" aria-label="Thu nhỏ" data-wc-tip="Thu nhỏ"><span class="wc-icon-label">Thu nhỏ</span><svg class="wc-close-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5"/></svg></button></header>' +
     '<div class="wc-history" role="log" aria-live="polite"></div>' +
+    '<p class="wc-human-status" hidden>Chuyên viên đang trực tiếp hỗ trợ bạn.</p>' +
     '<p class="wc-status" role="status"></p>' +
     '<div class="wc-attachment" hidden></div>' +
     '<form><label for="wc-message">Câu hỏi của bạn</label>' +
@@ -80,7 +81,7 @@
   const preview = root.querySelector(".wc-attachment");
   const cancel = root.querySelector(".wc-cancel");
   const confirmDelete = root.querySelector(".wc-confirm-delete");
-  let busy = false;
+  let busy = false,requestRevision=0;
   let opened = false;
   let greetingTimer;
   let audio;
@@ -138,6 +139,7 @@
   function createBubble(entry) {
     const bubble = document.createElement("div");
     bubble.className = entry.role === "user" ? "wc-bubble wc-user" : "wc-bubble";
+    if(entry.role==="staff"){const label=document.createElement("small");label.className="wc-staff-label";label.textContent="Nhân viên DR.CGF";bubble.append(label);}
     const text = document.createElement("div");
     const photos = entry.photos || (entry.attachment ? [entry] : []);
     text.textContent = photos.length ? entry.content.replace(/(?:\n)?\[Khách gửi (?:\d+ )?ảnh\]$/, "") : entry.content;
@@ -217,7 +219,7 @@
 
   async function run(method, message, uploads = []) {
     if (busy) return false;
-    busy = true;
+    busy = true;++requestRevision;
     send.disabled = reset.disabled = true;
     status.textContent = "";
     const pending = method === "POST" ? showPendingReply(message, uploads) : null;
@@ -226,6 +228,7 @@
         ? new Promise((resolve) => setTimeout(resolve, 1800))
         : null;
       const [data] = await Promise.all([call(method, message, uploads), minimumTypingTime]);
+      root.querySelector(".wc-human-status").hidden=!data.paused;
       if (pending) {
         showAnswer(data.history, pending);
         if (data.history.at(-1)?.role === "assistant") incomingSound();
@@ -251,6 +254,14 @@
     }
   }
 
+  let polling=false;
+  setInterval(async()=>{
+    if(polling||busy||panel.hidden||document.hidden||!displayed.length)return;
+    polling=true;const revision=requestRevision;
+    try{const data=await call("GET");if(busy||revision!==requestRevision)return;root.querySelector('.wc-human-status').hidden=!data.paused;
+      if(JSON.stringify(data.history)!==JSON.stringify(displayed)){const bottom=historyAtBottom(),top=history.scrollTop;const changed=data.history.at(-1)?.role==='staff';render(data.history);if(!bottom)history.scrollTop=top;if(changed)incomingSound();}
+    }catch{}finally{polling=false;}
+  },4000);
   const mobileLayout = matchMedia("(max-width: 900px)");
   const categoryRow = document.querySelector("#mobile-categories");
   const showroom = document.querySelector("#experience");

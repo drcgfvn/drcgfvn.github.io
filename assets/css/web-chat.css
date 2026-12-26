@@ -641,3 +641,5 @@ body:has(#drcgf-web-chat .wc-photo[aria-describedby~="drcgf-site-tooltip"]) #drc
   background: #edf5ff;
   border-color: #0866ff;
 }
+
+#drcgf-web-chat .wc-human-status{margin:0;padding:7px 14px;background:#edf7f2;color:#275d47;font-size:11px;line-height:1.5}#drcgf-web-chat .wc-staff-label{display:block;margin-bottom:5px;font-size:10px;font-weight:650;color:#356655}
