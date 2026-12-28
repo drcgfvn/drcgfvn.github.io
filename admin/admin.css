@@ -28,7 +28,7 @@
   cursor:pointer; transition:border-color .15s,background-color .15s,box-shadow .15s;
 }
 .site-filter select:hover { background-color:#edf4ff; border-color:#a8c4e9; }
-.site-filter select:focus-visible { outline:2px solid #3985ed; outline-offset:2px; border-color:#3985ed; }
+.site-filter select:focus, .site-filter select:focus-visible { outline:none; box-shadow:none; border-color:#cedbea; }
 @media (forced-colors:active) { .site-filter select { appearance:auto; background-image:none; } }
 
 
