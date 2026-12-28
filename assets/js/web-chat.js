@@ -139,7 +139,7 @@
   function createBubble(entry) {
     const bubble = document.createElement("div");
     bubble.className = entry.role === "user" ? "wc-bubble wc-user" : "wc-bubble";
-    if(entry.role==="staff"){const label=document.createElement("small");label.className="wc-staff-label";label.textContent="Nhân viên DR.CGF";bubble.append(label);}
+
     const text = document.createElement("div");
     const photos = entry.photos || (entry.attachment ? [entry] : []);
     text.textContent = photos.length ? entry.content.replace(/(?:\n)?\[Khách gửi (?:\d+ )?ảnh\]$/, "") : entry.content;
@@ -228,7 +228,7 @@
         ? new Promise((resolve) => setTimeout(resolve, 1800))
         : null;
       const [data] = await Promise.all([call(method, message, uploads), minimumTypingTime]);
-      root.querySelector(".wc-human-status").hidden=!data.paused;
+      
       if (pending) {
         showAnswer(data.history, pending);
         if (data.history.at(-1)?.role === "assistant") incomingSound();
@@ -258,7 +258,7 @@
   setInterval(async()=>{
     if(polling||busy||panel.hidden||document.hidden||!displayed.length)return;
     polling=true;const revision=requestRevision;
-    try{const data=await call("GET");if(busy||revision!==requestRevision)return;root.querySelector('.wc-human-status').hidden=!data.paused;
+    try{const data=await call("GET");if(busy||revision!==requestRevision)return;
       if(JSON.stringify(data.history)!==JSON.stringify(displayed)){const bottom=historyAtBottom(),top=history.scrollTop;const changed=data.history.at(-1)?.role==='staff';render(data.history);if(!bottom)history.scrollTop=top;if(changed)incomingSound();}
     }catch{}finally{polling=false;}
   },4000);
