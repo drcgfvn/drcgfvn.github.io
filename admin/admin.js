@@ -5,7 +5,7 @@
   let token='',widgetId=null,challenge='',sortOrder='newest',page=1,pageSize=20,total=0,activeId='',searchTimer,searchSequence=0,threadSequence=0,earliest='',currentConversation=null,actionBusy=false;
   try{token=sessionStorage.getItem(SESSION_KEY)||'';}catch{}
   try{const savedSize=Number(localStorage.getItem('drcgf.adminPageSize'));if([20,50,100].includes(savedSize))pageSize=savedSize;}catch{}
-  const selected=new Set();let pageIds=[],threadSnapshot='',polling=false,sendRequest=null;
+  const selected=new Set();let pageIds=[],threadSnapshot='',listSnapshot='',polling=false,listLoading=false,threadLoading=false,sendRequest=null;
   $('page-size').value=String(pageSize);
   const dateOnly=value=>new Date(value).toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
   const timeOnly=value=>new Date(value).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
@@ -43,25 +43,37 @@
   $('previous-page').addEventListener('click',()=>{if(page>1){page--;loadList();}});
   $('next-page').addEventListener('click',()=>{if(page*pageSize<total){page++;loadList();}});
   $('site-filter').addEventListener('change',()=>{selected.clear();page=1;loadList();});
-  async function loadList(){
-    const sequence=++searchSequence;$('result-count').textContent='Đang tải…';$('refresh').classList.add('loading');$('refresh').disabled=true;$('conversation-list').setAttribute('aria-busy','true');
-    try{const query=new URLSearchParams({q:$('search').value.trim(),page,pageSize,sort:sortOrder,site:$('site-filter').value});const data=await api('/conversations?'+query);if(sequence!==searchSequence||!token)return;total=data.total;page=data.page;pageSize=data.pageSize;$('page-size').value=String(pageSize);
+  async function loadList(silent=false){
+    if(silent&&listLoading)return;
+    const sequence=++searchSequence;listLoading=true;
+    if(!silent){$('result-count').textContent='Đang tải…';$('refresh').classList.add('loading');$('refresh').disabled=true;$('conversation-list').setAttribute('aria-busy','true');}
+    try{const query=new URLSearchParams({q:$('search').value.trim(),page,pageSize,sort:sortOrder,site:$('site-filter').value});const data=await api('/conversations?'+query);if(sequence!==searchSequence||!token)return;
+      const snapshot=JSON.stringify(data);if(silent&&snapshot===listSnapshot)return;
+      listSnapshot=snapshot;
+      const list=$('conversation-list'),oldTop=list.scrollTop;
+      const anchor=[...list.querySelectorAll('.conversation-item')].find(el=>el.getBoundingClientRect().bottom>list.getBoundingClientRect().top);
+      const anchorId=anchor?.dataset.id,anchorOffset=anchor?.getBoundingClientRect().top;
+      total=data.total;page=data.page;pageSize=data.pageSize;$('page-size').value=String(pageSize);
       pageIds=data.items.map(c=>c.id);const fragment=document.createDocumentFragment();
       for(const c of data.items){const button=node('button','conversation-item'+(c.id===activeId?' active':''));button.type='button';button.dataset.id=c.id;const name=c.customer_name||'Khách chưa để lại tên';button.setAttribute('aria-label',name+(c.phone?' • '+c.phone:''));const initials=c.customer_name?c.customer_name.trim().split(/\s+/).slice(-2).map(n=>n[0]).join('').toUpperCase():'KH';button.append(node('span','avatar',initials));const copy=node('span','conversation-copy'),row=node('span','conversation-row');row.append(node('span','conversation-name',name),node('span','conversation-time',dateOnly(c.updated_at)));row.querySelector('.conversation-time').title=dateTime(c.updated_at);copy.append(row,node('div','mini-source',c.site||'drcgf.vn'));if(c.phone)copy.append(node('div','conversation-phone',c.phone));copy.append(node('div','conversation-preview',c.last_message||'Chưa có nội dung'),...(c.saved?[node('div','mini-source','Đã lưu trữ')]:[]));button.append(copy);button.addEventListener('click',()=>openThread(c.id));const wrapper=node('div','conversation-entry'),check=node('input','conversation-check');check.type='checkbox';check.checked=selected.has(c.id);check.setAttribute('aria-label','Chọn '+name);check.addEventListener('change',()=>{if(check.checked&&selected.size>=100){check.checked=false;toast('Mỗi lần chọn tối đa 100 hội thoại.');return;}check.checked?selected.add(c.id):selected.delete(c.id);updateSelection();});wrapper.append(check,button);fragment.append(wrapper);}
       if(!data.items.length)fragment.append(node('div','list-empty',$('search').value?'Không tìm thấy khách hàng phù hợp.':'Chưa có hội thoại website.'));
-      $('conversation-list').replaceChildren(fragment);updateSelection();$('result-count').textContent=total?((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,total)+' / '+total+' hội thoại':'0 hội thoại';$('page-label').textContent='Trang '+page+' / '+Math.max(1,Math.ceil(total/pageSize));$('previous-page').disabled=page<=1;$('next-page').disabled=page*pageSize>=total;
-    }catch(error){if(sequence!==searchSequence)return;$('result-count').textContent='Chưa tải được';toast(error.message);}finally{if(sequence===searchSequence){$('refresh').classList.remove('loading');$('refresh').disabled=false;$('conversation-list').setAttribute('aria-busy','false');}}
+      $('conversation-list').replaceChildren(fragment);
+      if(silent&&oldTop>30&&anchorId){const next=[...list.querySelectorAll('.conversation-item')].find(el=>el.dataset.id===anchorId);if(next)list.scrollTop+=next.getBoundingClientRect().top-anchorOffset;else list.scrollTop=oldTop;}
+      updateSelection();$('result-count').textContent=total?((page-1)*pageSize+1)+'–'+Math.min(page*pageSize,total)+' / '+total+' hội thoại':'0 hội thoại';$('page-label').textContent='Trang '+page+' / '+Math.max(1,Math.ceil(total/pageSize));$('previous-page').disabled=page<=1;$('next-page').disabled=page*pageSize>=total;
+    }catch(error){if(sequence!==searchSequence)return;if(!silent){$('result-count').textContent='Chưa tải được';toast(error.message);}}finally{if(sequence===searchSequence){listLoading=false;$('refresh').classList.remove('loading');$('refresh').disabled=false;$('conversation-list').setAttribute('aria-busy','false');}}
   }
   function safeImage(value){if(typeof value!=='string')return '';if(/^data:image\/(jpeg|png|webp);base64,[a-zA-Z0-9+/=]+$/.test(value))return value;try{const u=new URL(value);if(u.protocol==='https:')return u.href;}catch{}return '';}
   function renderMessage(m){const role=m.role==='assistant'?'assistant':m.role==='staff'?'staff':'user',card=node('article','message '+role);card.append(node('div','message-author',role==='assistant'?'Chuyên gia DR.CGF':role==='staff'?'Admin':'Khách hàng'));card.append(node('div','bubble',m.content));const images=node('div','message-images');for(const src of (m.attachments||[])){const safe=safeImage(src);if(!safe)continue;const button=node('button');button.type='button';button.setAttribute('aria-label','Xem ảnh hội thoại');const img=node('img');img.src=safe;img.alt='Ảnh trong hội thoại';img.loading='lazy';img.referrerPolicy='no-referrer';button.append(img);button.addEventListener('click',()=>{$('large-image').src=safe;$('image-viewer').showModal();});images.append(button);}if(images.childNodes.length)card.append(images);card.append(node('div','message-time',dateTime(m.created_at)));return card;}
   async function openThread(id,before='',silent=false){
+    if(silent&&threadLoading)return;
+    threadLoading=true;
     const sequence=++threadSequence,wasAtBottom=$('messages').scrollHeight-$('messages').scrollTop-$('messages').clientHeight<60,previousTop=$('messages').scrollTop;
     try{const data=await api('/conversations/'+encodeURIComponent(id)+(before?'?before='+encodeURIComponent(before):''));if(sequence!==threadSequence||!token)return;if(silent&&(actionBusy||activeId!==id||!$('rename-form').hidden))return;const snapshot=JSON.stringify(data);if(silent&&snapshot===threadSnapshot)return;threadSnapshot=snapshot;if(activeId!==id){$('staff-message').value='';sendRequest=null;}activeId=id;$('dashboard').classList.add('thread-open');$('empty-thread').hidden=true;$('thread-content').hidden=false;
       const c=data.conversation;currentConversation=c;toggleRename(false);$('customer-name').textContent=c.customer_name||'Khách chưa để lại tên';$('customer-meta').textContent=(c.organization||'')+(c.organization&&c.location?' · ':'')+(c.location||'');updateRetention(c.saved);updateBot(c.bot_paused);const details=document.createDocumentFragment();if(c.phone){const link=node('a','',c.phone);link.href='tel:'+c.phone.replace(/[^+\d]/g,'');details.append(link);}if(c.status)details.append(node('span','',c.status));if(!c.phone&&!c.status)details.append(node('span','','Khách chưa cung cấp thông tin liên hệ'));$('customer-details').replaceChildren(details);
       const messages=$('messages'),oldHeight=messages.scrollHeight,oldTop=messages.scrollTop;const fragment=document.createDocumentFragment();if(data.hasMore){const more=node('button','load-earlier','Xem tin nhắn trước');more.type='button';more.addEventListener('click',()=>openThread(id,earliest));fragment.append(more);}earliest=data.messages[0]?.created_at||'';data.messages.forEach(m=>fragment.append(renderMessage(m)));
       if(before){messages.querySelector('.load-earlier')?.remove();messages.prepend(fragment);messages.scrollTop=messages.scrollHeight-oldHeight+oldTop;}else{messages.replaceChildren(fragment);if(!data.messages.length)messages.append(node('p','list-empty','Không còn tin nhắn để hiển thị.'));messages.scrollTop=silent&&!wasAtBottom?previousTop:messages.scrollHeight;}
       document.querySelectorAll('.conversation-item').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
-    }catch(error){if(!silent)toast(error.message);}
+    }catch(error){if(!silent)toast(error.message);}finally{if(sequence===threadSequence)threadLoading=false;}
   }
   function toggleRename(editing){$('name-display').hidden=editing;$('rename-form').hidden=!editing;if(editing){$('rename-input').value=currentConversation?.customer_name||'';$('rename-input').focus();$('rename-input').select();}}
   function updateRetention(saved){const button=$('save-conversation');button.classList.toggle('is-saved',Boolean(saved));button.setAttribute('aria-label',saved?'Bỏ lưu trữ hội thoại':'Lưu trữ hội thoại');button.title=saved?'Bỏ lưu trữ hội thoại':'Lưu trữ hội thoại';button.querySelector('span').textContent=saved?'Bỏ lưu trữ':'Lưu trữ';$('retention-note').textContent=saved?'Đã lưu trữ · Hội thoại này không tự xóa sau 7 ngày':'Tin nhắn tự xóa sau 7 ngày · Chọn Lưu trữ để lưu lâu dài';$('retention-note').classList.toggle('saved',Boolean(saved));}
@@ -96,10 +108,19 @@
   $('staff-message').addEventListener('input',()=>sendRequest=null);
   $('staff-message').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();$('staff-form').requestSubmit();}});
   $('staff-form').addEventListener('submit',async event=>{event.preventDefault();const message=$('staff-message').value.trim();if(actionBusy||!currentConversation||!message)return;const id=activeId;sendRequest??=crypto.randomUUID();const requestId=sendRequest;setActionBusy(true);try{await api('/conversations/'+encodeURIComponent(id)+'/send',{method:'POST',body:JSON.stringify({message,requestId})});if(activeId===id&&$('staff-message').value.trim()===message){$('staff-message').value='';sendRequest=null;}if(activeId===id)await openThread(id);await loadList();toast('Đã gửi tin nhắn. Chatbot đã tạm dừng ở hội thoại này.');}catch(error){toast(error.message);}finally{setActionBusy(false);}});
-  setInterval(async()=>{if(polling||!token||!activeId||document.hidden||actionBusy||!$('rename-form').hidden||$('confirm-dialog').open||matchMedia('(max-width:650px)').matches&&!$('dashboard').classList.contains('thread-open'))return;polling=true;try{await openThread(activeId,'',true);}finally{polling=false;}},5000);
+  async function refreshLive(){
+    if(polling||!token||document.hidden||actionBusy||$('confirm-dialog').open)return;
+    polling=true;
+    try{
+      const tasks=[loadList(true)];
+      if(activeId&&!threadLoading&&$('rename-form').hidden)tasks.push(openThread(activeId,'',true));
+      await Promise.all(tasks);
+    }finally{polling=false;}
+  }
+  setInterval(refreshLive,5000);
 
   $('back-list').addEventListener('click',()=>$('dashboard').classList.remove('thread-open'));
   $('close-image').addEventListener('click',()=>$('image-viewer').close());$('image-viewer').addEventListener('close',()=>$('large-image').removeAttribute('src'));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token)api('/me').catch(error=>toast(error.message));});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token){api('/me').catch(error=>toast(error.message));void refreshLive();}});
   (async()=>{if(token){try{const me=await api('/me');await openDashboard(me.username);return;}catch{forgetSession();}}await initChallenge();})();
 })();
