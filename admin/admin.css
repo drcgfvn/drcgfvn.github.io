@@ -62,3 +62,5 @@
 @media (forced-colors:active) {
   .conversation-check, .selection-tools input[type="checkbox"] { appearance:auto; background-image:none; }
 }
+
+.customer-cleared{color:#6b7280;font-size:12px;font-weight:600}.staff-input:has(textarea:disabled){background:#f1f3f5;border-color:#d9dde2}.staff-input textarea:disabled{background:#f1f3f5;color:#7b8490;cursor:not-allowed;opacity:1}#pause-bot:disabled,#staff-send:disabled{background:#e5e7eb;color:#818894;opacity:.65;cursor:not-allowed}
