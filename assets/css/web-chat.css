@@ -643,3 +643,19 @@ body:has(#drcgf-web-chat .wc-photo[aria-describedby~="drcgf-site-tooltip"]) #drc
 }
 
 #drcgf-web-chat .wc-human-status{margin:0;padding:7px 14px;background:#edf7f2;color:#275d47;font-size:11px;line-height:1.5}#drcgf-web-chat .wc-staff-label{display:block;margin-bottom:5px;font-size:10px;font-weight:650;color:#356655}
+
+
+/* Two gentle pulses, followed by a quiet interval. */
+@media (prefers-reduced-motion: no-preference) {
+  #drcgf-chat-launch:not([hidden]) {
+    animation: drcgf-site-chat-attention 6s ease-out infinite;
+  }
+  #drcgf-chat-launch:hover, #drcgf-chat-launch:focus-visible {
+    animation: none;
+  }
+  @keyframes drcgf-site-chat-attention {
+    0%, 9%, 18%, 27%, 100% { box-shadow: 0 6px 22px #0866ff55; }
+    3%, 12% { box-shadow: 0 6px 22px #0866ff77, 0 0 0 4px #2784ff88; }
+    7%, 16% { box-shadow: 0 6px 22px #0866ff33, 0 0 0 10px #2784ff00; }
+  }
+}
