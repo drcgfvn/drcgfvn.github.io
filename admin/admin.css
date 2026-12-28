@@ -64,3 +64,5 @@
 }
 
 .customer-cleared{color:#a65a24;font-size:10.5px;font-weight:500;line-height:1.4}.staff-input:has(textarea:disabled){background:#f1f3f5;border-color:#d9dde2}.staff-input textarea:disabled{background:#f1f3f5;color:#7b8490;cursor:not-allowed;opacity:1}#pause-bot:disabled,#staff-send:disabled{background:#e5e7eb;color:#818894;opacity:.65;cursor:not-allowed}
+
+.inbox-actions{display:flex;align-items:center;gap:7px}.sound-toggle{border-radius:50%;border:0;background:#f1f4f8;color:#44576e}.sound-toggle:hover{background:#e0eafa;color:#1455b0}.sound-toggle svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sound-slash{display:none}.sound-off .sound-slash{display:block}.sound-off{color:#78818e}.conversation-time{display:flex;flex-direction:column;align-items:flex-end;position:relative;gap:1px;line-height:1.25;flex-shrink:0}.conversation-hour{font-size:10px;color:#65748a}.unread-dot{position:absolute;right:-9px;bottom:2px;width:6px;height:6px;border-radius:50%;background:#1684f8}.conversation-item.is-unread .conversation-name{font-weight:700}
