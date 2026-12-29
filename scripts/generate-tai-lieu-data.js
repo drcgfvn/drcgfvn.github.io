@@ -46,5 +46,14 @@ for (const item of data) {
   imageCount += imgs.length; fileCount += files.length;
 }
 fs.mkdirSync(MANIFEST_DIR,{recursive:true});
-fs.writeFileSync(MANIFEST_FILE, JSON.stringify(manifest,null,2)+'\n');
+// Keep the local artifact identical when only the build time changes.
+let previous;
+try { previous = JSON.parse(fs.readFileSync(MANIFEST_FILE, 'utf8')); } catch {}
+if (previous && JSON.stringify(previous.resources) === JSON.stringify(manifest.resources)) {
+  manifest.generatedAt = previous.generatedAt;
+}
+const output = JSON.stringify(manifest,null,2)+'\n';
+if (!fs.existsSync(MANIFEST_FILE) || fs.readFileSync(MANIFEST_FILE,'utf8') !== output) {
+  fs.writeFileSync(MANIFEST_FILE, output);
+}
 console.log(`Đã quét thực tế ${imageCount} ảnh và ${fileCount} tài liệu -> assets/data/tai-lieu-files.json`);
