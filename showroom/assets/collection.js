@@ -441,7 +441,7 @@ const products = [
     "receipt": null,
     "group": 1,
     "slot": 4,
-    "aspect": 1.54717,
+    "aspect": 1.333333,
     "reports": [],
     "catalogue": {
       "highlights": [
